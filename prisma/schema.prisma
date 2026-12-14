@@ -1,0 +1,189 @@
+// Little Lore data model (PostgreSQL).
+// Content mirrors src/content: stories hold their chapters/blocks as JSON so
+// new block types never need a migration; relationships (characters,
+// related stories, collections, sources) are proper tables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PublicationStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+model Culture {
+  id          String      @id
+  name        String
+  label       String
+  blurb       String
+  description String
+  accent      String
+  emblem      String
+  living      Boolean     @default(false)
+  sortOrder   Int         @default(0)
+  stories     Story[]
+  characters  Character[]
+}
+
+model Topic {
+  id        String @id
+  name      String
+  blurb     String
+  sortOrder Int    @default(0)
+}
+
+model Story {
+  id                String            @id
+  slug              String            @unique
+  title             String
+  subtitle          String?
+  hook              String
+  introduction      String?
+  cultureId         String
+  culture           Culture           @relation(fields: [cultureId], references: [id])
+  category          String
+  topics            String[]
+  tags              String[]
+  readingTime       Int
+  featured          Boolean           @default(false)
+  cover             Json
+  defaultMode       String            @default("scroll")
+  /// Array of chapters: { id, title, kicker, blocks: [{ type, ... }] }
+  chapters          Json
+  summary           Json?
+  /// { status: "pending_review" | "reviewed", note }
+  editorial         Json?
+  publicationStatus PublicationStatus @default(DRAFT)
+  publishedAt       DateTime?
+  sortOrder         Int               @default(0)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  sources     Source[]
+  characters  StoryCharacter[]
+  relatedFrom StoryRelation[]   @relation("RelatedFrom")
+  relatedTo   StoryRelation[]   @relation("RelatedTo")
+  collections CollectionStory[]
+
+  @@index([cultureId])
+  @@index([publicationStatus])
+}
+
+model Source {
+  id       String  @id @default(cuid())
+  storyId  String
+  story    Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  title    String
+  author   String?
+  /// primary | translation | secondary | retelling
+  type     String
+  note     String?
+  /// Left empty until an editor has verified the link.
+  url      String?
+  position Int     @default(0)
+
+  @@index([storyId])
+}
+
+model Character {
+  id                  String           @id
+  name                String
+  altNames            String[]
+  cultureId           String
+  culture             Culture          @relation(fields: [cultureId], references: [id])
+  sourceText          String?
+  role                String
+  epithet             String
+  intro               String
+  attributes          Json
+  relationships       Json
+  relatedCharacterIds String[]
+  illustration        String
+  accent              String
+  living              Boolean          @default(false)
+  kind                String?
+  sortOrder           Int              @default(0)
+  stories             StoryCharacter[]
+}
+
+model StoryCharacter {
+  storyId     String
+  characterId String
+  position    Int       @default(0)
+  story       Story     @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@id([storyId, characterId])
+}
+
+model StoryRelation {
+  fromId   String
+  toId     String
+  position Int    @default(0)
+  from     Story  @relation("RelatedFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to       Story  @relation("RelatedTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@id([fromId, toId])
+}
+
+model Collection {
+  id           String            @id
+  slug         String            @unique
+  title        String
+  description  String
+  illustration String
+  accent       String
+  note         String?
+  sortOrder    Int               @default(0)
+  stories      CollectionStory[]
+}
+
+model CollectionStory {
+  collectionId String
+  storyId      String
+  position     Int        @default(0)
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  story        Story      @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, storyId])
+}
+
+model Discovery {
+  id           String @id
+  question     String
+  answer       String
+  storyId      String
+  illustration String
+  sortOrder    Int    @default(0)
+}
+
+/// Guest library (no accounts yet). `guestId` is a random UUID generated in
+/// the browser. Swap for a userId relation when authentication arrives.
+model LibraryItem {
+  id        String   @id @default(cuid())
+  guestId   String
+  /// story | character
+  kind      String
+  refId     String
+  createdAt DateTime @default(now())
+
+  @@unique([guestId, kind, refId])
+  @@index([guestId])
+}
+
+model ReadingProgress {
+  guestId   String
+  storyId   String
+  chapter   Int
+  percent   Float
+  updatedAt DateTime @updatedAt
+
+  @@id([guestId, storyId])
+}

@@ -36,7 +36,7 @@ export default function BlockRenderer({ blocks = [], context }) {
         if (!Component) {
           if (process.env.NODE_ENV !== "production") {
             return (
-              <p key={i} className="mx-auto max-w-xl rounded border-2 border-dashed border-terracotta p-3 font-mono text-sm text-terracotta">
+              <p key={i} className="mx-auto max-w-xl rounded border border-dotted border-oxblood p-3 font-caps text-sm text-oxblood">
                 Unknown block type “{block.type}”
               </p>
             );

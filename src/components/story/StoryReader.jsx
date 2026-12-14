@@ -14,8 +14,8 @@ function ChapterHeading({ chapter, index, total, titleId }) {
     <header className="mx-auto mb-10 max-w-3xl text-center">
       <p className="flex items-center justify-center gap-3">
         <span className="h-px w-10 bg-ink/40" aria-hidden="true" />
-        <Label tone="terracotta">
-          Chapter {pad(index + 1)} <span className="text-brown">/ {pad(total)}</span>
+        <Label tone="oxblood">
+          Chapter {pad(index + 1)} <span className="text-sepia">/ {pad(total)}</span>
         </Label>
         <span className="h-px w-10 bg-ink/40" aria-hidden="true" />
       </p>
@@ -149,7 +149,7 @@ export default function StoryReader({ story, context, intro, ending }) {
   return (
     <>
       {/* Sticky reading bar */}
-      <div className="sticky top-0 z-30 border-b-2 border-ink bg-paper/95 backdrop-blur-sm">
+      <div className="sticky top-0 z-30 border-b border-ink bg-paper/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:gap-4 sm:px-6">
           <button
             type="button"
@@ -160,13 +160,13 @@ export default function StoryReader({ story, context, intro, ending }) {
           >
             <List className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="min-w-0">
-              <span className="label block text-terracotta">
+              <span className="label block text-oxblood">
                 Ch. {current + 1}/{total}
               </span>
               <span className="block truncate font-display text-[0.98rem] font-semibold leading-tight sm:text-lg">{story.chapters[current]?.title}</span>
             </span>
           </button>
-          <div className="flex shrink-0 items-center rounded-full border-2 border-ink bg-paper-light p-0.5" role="group" aria-label="Reading mode">
+          <div className="flex shrink-0 items-center border border-ink bg-paper-light p-0.5" role="group" aria-label="Reading mode">
             {[
               ["scroll", Rows3, "Scroll"],
               ["chapters", GalleryHorizontal, "Chapters"],
@@ -176,7 +176,7 @@ export default function StoryReader({ story, context, intro, ending }) {
                 type="button"
                 onClick={() => switchMode(m)}
                 aria-pressed={mode === m}
-                className={`flex min-h-9 items-center gap-1.5 rounded-full px-2.5 font-mono text-[0.68rem] uppercase tracking-[0.1em] sm:px-3 ${mode === m ? "bg-ink text-paper" : "text-ink"}`}
+                className={`flex min-h-9 items-center gap-1.5 px-2.5 font-caps text-[0.68rem] uppercase tracking-[0.1em] sm:px-3 ${mode === m ? "bg-ink text-paper" : "text-ink"}`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{label}</span>
@@ -189,9 +189,9 @@ export default function StoryReader({ story, context, intro, ending }) {
             onClick={() => toggleSavedStory(story.id)}
             aria-pressed={saved}
             aria-label={saved ? "Remove from library" : "Save to library"}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-paper-light hover:bg-mustard"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink bg-paper-light hover:bg-gold"
           >
-            {saved ? <BookmarkCheck className="h-5 w-5 text-terracotta" /> : <Bookmark className="h-5 w-5" />}
+            {saved ? <BookmarkCheck className="h-5 w-5 text-oxblood" /> : <Bookmark className="h-5 w-5" />}
           </button>
         </div>
         <div
@@ -202,10 +202,10 @@ export default function StoryReader({ story, context, intro, ending }) {
           aria-valuemax={100}
           aria-valuenow={Math.round(percent)}
         >
-          <div className="h-full bg-terracotta transition-[width] duration-150" style={{ width: `${percent}%` }} />
+          <div className="h-full bg-oxblood transition-[width] duration-150" style={{ width: `${percent}%` }} />
         </div>
         {tocOpen && (
-          <nav id="story-toc" aria-label="Chapters" className="absolute inset-x-0 top-full border-b-2 border-ink bg-paper shadow-ink-sm animate-rise">
+          <nav id="story-toc" aria-label="Chapters" className="absolute inset-x-0 top-full border-b border-ink bg-paper shadow-mount-sm animate-rise">
             <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
               <div className="flex items-center justify-between">
                 <Label>Contents</Label>
@@ -220,9 +220,9 @@ export default function StoryReader({ story, context, intro, ending }) {
                       type="button"
                       onClick={() => goTo(i)}
                       aria-current={i === current ? "step" : undefined}
-                      className={`flex w-full items-baseline gap-3 rounded-lg px-3 py-2 text-left hover:bg-paper-deep ${i === current ? "bg-mustard/40" : ""}`}
+                      className={`flex w-full items-baseline gap-3 px-3 py-2 text-left hover:bg-paper-deep ${i === current ? "bg-gold/40" : ""}`}
                     >
-                      <span className="font-mono text-xs text-terracotta">{pad(i + 1)}</span>
+                      <span className="font-caps text-xs text-oxblood">{pad(i + 1)}</span>
                       <span className="font-display text-lg">{c.title}</span>
                     </button>
                   </li>
@@ -247,9 +247,9 @@ export default function StoryReader({ story, context, intro, ending }) {
             <ChapterHeading chapter={chapter} index={i} total={total} titleId={`chapter-${i + 1}-title`} />
             <BlockRenderer blocks={chapter.blocks} context={context} />
             {mode === "scroll" && i < total - 1 && (
-              <div className="mt-16 flex justify-center gap-4 text-terracotta" aria-hidden="true">
+              <div className="mt-16 flex justify-center gap-4 text-oxblood" aria-hidden="true">
                 <Asterisk className="h-4 w-4" />
-                <Asterisk className="h-5 w-5 text-mustard" />
+                <Asterisk className="h-5 w-5 text-gold" />
                 <Asterisk className="h-4 w-4" />
               </div>
             )}
@@ -259,10 +259,10 @@ export default function StoryReader({ story, context, intro, ending }) {
         {mode === "chapters" && (
           <nav aria-label="Chapter navigation" className="mx-auto mt-16 flex max-w-3xl items-stretch justify-between gap-3">
             {current > 0 ? (
-              <button type="button" onClick={() => goTo(current - 1)} className="group flex min-h-14 flex-1 items-center gap-3 sketch bg-paper-light px-4 py-3 text-left shadow-ink-sm hover:-translate-y-0.5">
+              <button type="button" onClick={() => goTo(current - 1)} className="group flex min-h-14 flex-1 items-center gap-3 frame bg-paper-light px-4 py-3 text-left shadow-mount-sm hover:-translate-y-0.5">
                 <ArrowLeft className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-x-1" />
                 <span className="min-w-0">
-                  <span className="label block text-brown">Previous</span>
+                  <span className="label block text-sepia">Previous</span>
                   <span className="block truncate font-display text-lg">{story.chapters[current - 1].title}</span>
                 </span>
               </button>
@@ -270,7 +270,7 @@ export default function StoryReader({ story, context, intro, ending }) {
               <span className="flex-1" />
             )}
             {current < total - 1 && (
-              <button type="button" onClick={() => goTo(current + 1)} className="group flex min-h-14 flex-1 items-center justify-end gap-3 sketch-alt bg-mustard px-4 py-3 text-right shadow-ink-sm hover:-translate-y-0.5">
+              <button type="button" onClick={() => goTo(current + 1)} className="group flex min-h-14 flex-1 items-center justify-end gap-3 frame bg-gold px-4 py-3 text-right shadow-mount-sm hover:-translate-y-0.5">
                 <span className="min-w-0">
                   <span className="label block text-ink/70">Next chapter</span>
                   <span className="block truncate font-display text-lg">{story.chapters[current + 1].title}</span>
@@ -281,14 +281,14 @@ export default function StoryReader({ story, context, intro, ending }) {
           </nav>
         )}
         {mode === "chapters" && (
-          <p className="mt-4 text-center font-hand text-lg text-brown md:hidden">swipe ← → to turn the page</p>
+          <p className="mt-4 text-center font-gloss text-lg text-sepia md:hidden">swipe ← → to turn the page</p>
         )}
       </article>
 
       {atEnd ? (
         ending
       ) : (
-        <p className="mx-auto mt-10 max-w-3xl px-4 text-center text-brown">
+        <p className="mx-auto mt-10 max-w-3xl px-4 text-center text-sepia">
           <Link href={`?chapter=${total}`} onClick={(e) => { e.preventDefault(); goTo(total - 1); }} className="underline decoration-dotted underline-offset-4">
             Skip to the last chapter
           </Link>

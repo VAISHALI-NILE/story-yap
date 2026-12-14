@@ -25,6 +25,7 @@ Open http://localhost:3000. No database is needed: by default, content is read f
 | `npm test` | Content integrity + search tests (Node's built-in test runner) |
 | `npm run db:push` | Create/update the PostgreSQL schema |
 | `npm run db:seed` | Load `src/content` into the database |
+| `npm run plates` | Generate missing gallery plates with the Higgsfield API (see below) |
 
 ## Database (optional)
 
@@ -78,9 +79,22 @@ docs/                PLAN.md (architecture), CONTENT_GUIDE.md (writing stories)
 
 ## Design system
 
-The tokens live in `src/app/globals.css` (`@theme`): warm paper `#F4EFE4`, sage `#C5CE99`, mustard `#E8B94F`, terracotta `#A94E43`, dark ink `#25231F`, muted brown `#786D60`, and dusk `#9DB3BF` as a culture accent. The fonts are Fraunces (display), Newsreader (reading), Caveat (annotations) and DM Mono (labels).
+The look is a museum gallery and illuminated manuscript: vellum pages, framed plates with a gold-leaf fillet, arched portrait niches, catalogue placards, a carved frieze of cultures and illuminated drop caps.
 
-All illustrations are hand-authored inline SVG ink drawings. A shared turbulence filter makes the lines wobble, and hatch patterns add pencil shading. Characters share one composable portrait, so the cast looks drawn by one hand. Unknown illustration names fall back to a consistent placeholder frame. Nothing is fetched from external image hosts, and no images are generated at runtime. See `/styleguide`.
+The tokens live in `src/app/globals.css` (`@theme`): vellum `#F1EADB`, iron-gall ink `#1D1915`, sepia `#6A5A46`, rubric oxblood `#7E2A30`, gold leaf `#C8A45A`, lapis `#2B467A`, verdigris `#B7C6B0`. The fonts are Cormorant Garamond (display), EB Garamond (reading), Cinzel (museum labels) and IM Fell English (marginal glosses).
+
+Reusable classes: `.frame` (ink rule with gold fillet), `.niche` (arched portrait frame), `.mount` (photo corners), `.placard` (catalogue label), `.label`, `.dropcap`, `.hatch`.
+
+## Gallery plates (Higgsfield)
+
+Story covers and character portraits can show painted "plates" generated with the Higgsfield API (Recraft V4.1). Each culture's plates use its own art tradition: Pahari miniature for India, red-figure vase painting for Greece, ukiyo-e for Japan, Icelandic manuscript illumination for the Norse stories, tomb painting for Egypt, silk painting for China and a natural-history engraving for Anansi.
+
+- Prompts: `scripts/plates.config.mjs`. Generator: `scripts/generate-plates.mjs`. Generated files go to `public/plates/` and are recorded in `src/content/plates.js`.
+- Run `HIGGSFIELD_KEY="<key id>:<key secret>" npm run plates -- --estimate` to price the missing plates, then without `--estimate` to generate them. `--only=karna-portrait,jar` and `--force` redo specific plates.
+- Plates are generated once and committed; nothing is generated at runtime. Anything without a plate keeps its hand-drawn SVG, so the site never shows a broken image.
+- Plates are AI-generated illustrations, not historical artefacts. Review each one for accuracy and respect before committing it.
+
+The SVG drawings remain for comics, icons and fallbacks. See `/styleguide`.
 
 ## Content and accuracy
 

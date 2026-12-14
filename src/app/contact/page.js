@@ -5,7 +5,7 @@ export const metadata = { title: "Contact", description: "Corrections, story req
 
 export default function ContactPage() {
   return (
-    <EditorialPage kicker="Contact" title="Write to us" intro="Spotted a mistake? Know a tradition we should cover — or one we should handle differently? We'd love to hear it." illustration="speech-bubble" accent="mustard">
+    <EditorialPage kicker="Contact" title="Write to us" intro="Spotted a mistake? Know a tradition we should cover — or one we should handle differently? We'd love to hear it." illustration="speech-bubble" accent="gold">
       {site.contactEmail ? (
         <p>
           Email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>. Corrections are read first.

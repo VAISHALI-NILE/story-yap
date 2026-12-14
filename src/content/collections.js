@@ -9,7 +9,7 @@ export const collections = [
       "The longest epic poem in the world, one family feud at a time. Start with a student's focus, end with a brother's tragedy.",
     storyIds: ["arjuna-birds-eye", "karna"],
     illustration: "bow",
-    accent: "mustard",
+    accent: "gold",
     note: "more chapters coming",
   },
   {
@@ -19,7 +19,7 @@ export const collections = [
     description: "Thunder, jealousy, clever heroes and one very misunderstood Gorgon.",
     storyIds: ["medusa", "pandora", "achilles-heel", "trojan-horse"],
     illustration: "temple",
-    accent: "dusk",
+    accent: "lapis",
     note: "start with Medusa",
   },
   {
@@ -29,7 +29,7 @@ export const collections = [
     description: "A trickster's case file, and the end of the world — with a surprisingly hopeful ending.",
     storyIds: ["loki", "ragnarok"],
     illustration: "world-tree",
-    accent: "sage",
+    accent: "verdigris",
     note: "bring a warm coat",
   },
   {
@@ -39,7 +39,7 @@ export const collections = [
     description: "A sun goddess in a cave and the many-tailed foxes who serve the kami Inari.",
     storyIds: ["amaterasu", "kitsune"],
     illustration: "torii",
-    accent: "terracotta",
+    accent: "oxblood",
     note: "mind the foxes",
   },
   {
@@ -49,7 +49,7 @@ export const collections = [
     description: "Achilles' heel, Pandora's box, the Trojan horse — the old stories hiding in everyday sentences.",
     storyIds: ["achilles-heel", "pandora", "trojan-horse"],
     illustration: "speech-bubble",
-    accent: "mustard",
+    accent: "gold",
     note: "you've said these!",
   },
   {
@@ -59,7 +59,7 @@ export const collections = [
     description: "A shape-shifting Norse troublemaker, a spider who owns all stories and a fox with nine tails.",
     storyIds: ["loki", "anansi", "kitsune"],
     illustration: "trickster-mask",
-    accent: "sage",
+    accent: "verdigris",
     note: "trust no one",
   },
   {
@@ -69,7 +69,7 @@ export const collections = [
     description: "A sun goddess, a woman on the moon and the son of the sun himself.",
     storyIds: ["amaterasu", "change", "karna"],
     illustration: "sun-moon",
-    accent: "dusk",
+    accent: "lapis",
     note: "look up tonight",
   },
 ];

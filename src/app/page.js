@@ -81,10 +81,10 @@ export default async function HomePage() {
           )}
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-6">
             {sideStories.map((s, i) => (
-              <StoryCard key={s.id} story={s} cultureName={names[s.culture]} tilt={i ? 1.2 : -1} />
+              <StoryCard key={s.id} story={s} cultureName={names[s.culture]} />
             ))}
-            <div className="relative sm:col-span-2 border-t-2 border-dashed border-ink/30 pt-8">
-              <Note className="absolute -top-4 left-2 bg-paper px-2 text-xl" tilt={-2}>
+            <div className="relative sm:col-span-2 border-t border-dotted border-ink/30 pt-8">
+              <Note className="absolute -top-4 left-2 bg-paper px-2 text-xl">
                 also worth your bus ride
               </Note>
               <div className="space-y-7">
@@ -98,7 +98,7 @@ export default async function HomePage() {
       </section>
 
       {/* Tiny discovery */}
-      <section className="mt-28 bg-sage/45 py-20 border-y-2 border-ink" aria-labelledby="discovery">
+      <section className="mt-28 bg-verdigris/45 py-20 border-y border-ink" aria-labelledby="discovery">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading number="3" kicker="Thirty seconds, tops" id="discovery" title="Today's tiny discovery" align="center" className="mb-12" />
           {daily && <TinyDiscovery discoveries={daily.list} startIndex={daily.index} storySlugs={storySlugs} />}
@@ -115,13 +115,13 @@ export default async function HomePage() {
           ))}
         </div>
 
-        <div className="relative mt-24 sketch-alt bg-paper-light px-4 py-10 sm:px-10">
+        <div className="relative mt-24 frame bg-paper-light px-4 py-10 sm:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h3 className="font-display text-3xl font-semibold">Meet the cast</h3>
-              <p className="text-brown">Heroes, gods, tricksters and one very old fox.</p>
+              <p className="text-sepia">Heroes, gods, tricksters and one very old fox.</p>
             </div>
-            <Link href="/characters" className="flex items-center gap-1 font-hand text-2xl text-terracotta hover:underline">
+            <Link href="/characters" className="flex items-center gap-1 font-gloss text-2xl text-oxblood hover:underline">
               see everyone <CurlyArrow className="h-6 w-10" />
             </Link>
           </div>

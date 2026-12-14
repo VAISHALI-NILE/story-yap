@@ -16,7 +16,7 @@ const karna = {
   readingTime: 7,
   featured: true,
   tags: ["Mahabharata", "identity", "loyalty", "archery", "tragic hero"],
-  cover: { illustration: "karna-portrait", accent: "mustard", motif: "rays" },
+  cover: { illustration: "karna-portrait", accent: "gold", motif: "rays" },
   defaultMode: "scroll",
   characters: ["karna", "kunti", "surya", "duryodhana", "arjuna", "krishna"],
   relatedStories: ["arjuna-birds-eye", "amaterasu", "achilles-heel"],
@@ -37,7 +37,7 @@ const karna = {
           illustration: "sun",
           caption: "Surya, the sun, answering a mantra that was only meant as a test.",
           alt: "Ink drawing of a sun with a calm face and wavy rays",
-          accent: "mustard",
+          accent: "gold",
           layout: "inset",
         },
         {
@@ -206,7 +206,7 @@ const karna = {
           illustration: "chariot-wheel",
           caption: "The curse catches up: a chariot wheel sinking into the earth.",
           alt: "Ink drawing of a spoked chariot wheel half sunk into the ground",
-          accent: "terracotta",
+          accent: "oxblood",
           layout: "wide",
         },
         {

@@ -29,18 +29,18 @@ export function Annotation({ term, note }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
-        className={`inline cursor-help rounded-sm px-0.5 font-[inherit] text-[length:inherit] underline decoration-terracotta decoration-dotted decoration-2 underline-offset-[5px] transition-colors hover:bg-mustard/40 ${open ? "bg-mustard/50" : ""}`}
+        className={`inline cursor-help rounded-sm px-0.5 font-[inherit] text-[length:inherit] underline decoration-oxblood decoration-dotted decoration-2 underline-offset-[5px] transition-colors hover:bg-gold/40 ${open ? "bg-gold/50" : ""}`}
       >
         {term}
-        <sup className="ml-0.5 font-mono text-[0.6em] text-terracotta" aria-hidden="true">✶</sup>
+        <sup className="ml-0.5 font-caps text-[0.6em] text-oxblood" aria-hidden="true">✶</sup>
       </button>
       <span
         id={id}
         role="note"
         hidden={!open}
-        className="absolute left-0 top-full z-30 mt-2 block w-[min(18rem,78vw)] -rotate-1 sketch-soft bg-paper-light p-3 text-left shadow-ink-sm animate-rise"
+        className="absolute left-0 top-full z-30 mt-2 block w-[min(18rem,78vw)] frame bg-paper-light p-3 text-left shadow-mount-sm animate-rise"
       >
-        <span className="block font-hand text-xl leading-tight text-terracotta">{term}</span>
+        <span className="block font-gloss text-xl leading-tight text-oxblood">{term}</span>
         <span className="mt-1 block font-serif text-base leading-snug text-ink">{note}</span>
       </span>
     </span>

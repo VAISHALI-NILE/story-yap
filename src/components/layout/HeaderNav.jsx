@@ -48,7 +48,7 @@ export default function HeaderNav() {
   }, [menuOpen]);
 
   const iconBtn =
-    "relative grid h-11 w-11 place-items-center rounded-full border-2 border-transparent text-ink transition hover:border-ink hover:bg-paper-light";
+    "relative grid h-11 w-11 place-items-center rounded-full border border-transparent text-ink transition hover:border-ink hover:bg-paper-light";
 
   return (
     <>
@@ -61,11 +61,11 @@ export default function HeaderNav() {
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative px-3 py-2 font-mono text-[0.78rem] uppercase tracking-[0.14em] transition-colors hover:text-terracotta ${active ? "text-terracotta" : "text-ink"}`}
+                  className={`relative px-3 py-2 font-caps text-[0.78rem] uppercase tracking-[0.14em] transition-colors hover:text-oxblood ${active ? "text-oxblood" : "text-ink"}`}
                 >
                   {item.label}
                   {active && (
-                    <svg className="absolute bottom-0 left-2 right-2 h-2 w-[calc(100%-1rem)] text-terracotta" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                    <svg className="absolute bottom-0 left-2 right-2 h-2 w-[calc(100%-1rem)] text-oxblood" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
                       <path d="M2 5 C25 2 50 7 98 3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                     </svg>
                   )}
@@ -83,7 +83,7 @@ export default function HeaderNav() {
         <Link href="/library" className={iconBtn} aria-label={`My library${savedCount ? `, ${savedCount} saved` : ""}`}>
           <BookMarked className="h-5 w-5" strokeWidth={2.2} />
           {savedCount > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-ink bg-mustard px-1 font-mono text-[0.62rem] font-medium">
+            <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full border border-ink bg-gold px-1 font-caps text-[0.62rem] font-medium">
               {savedCount}
             </span>
           )}
@@ -105,14 +105,14 @@ export default function HeaderNav() {
           <nav aria-label="Mobile" className="px-6 py-8">
             <ul className="space-y-2">
               {[...nav, { href: "/library", label: "My Library" }].map((item, i) => (
-                <li key={item.href} className="border-b-2 border-dashed border-ink/25">
+                <li key={item.href} className="border-b border-dotted border-ink/25">
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
                     className="flex items-baseline justify-between py-4 font-display text-4xl font-semibold italic"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-xs not-italic text-brown">0{i + 1}</span>
+                    <span className="font-caps text-xs not-italic text-sepia">0{i + 1}</span>
                   </Link>
                 </li>
               ))}
@@ -123,12 +123,12 @@ export default function HeaderNav() {
                 setMenuOpen(false);
                 setSearchOpen(true);
               }}
-              className="mt-8 flex w-full items-center gap-3 sketch bg-paper-light px-4 py-4 text-left text-lg text-brown"
+              className="mt-8 flex w-full items-center gap-3 frame bg-paper-light px-4 py-4 text-left text-lg text-sepia"
             >
               <Search className="h-5 w-5" /> Search Medusa, Loki, Ragnarök…
             </button>
-            <p className="mt-10 flex items-center gap-2 font-hand text-2xl text-terracotta">
-              <Star className="h-6 w-6 text-mustard" filled /> Big stories. Little chapters.
+            <p className="mt-10 flex items-center gap-2 font-gloss text-2xl text-oxblood">
+              <Star className="h-6 w-6 text-gold" filled /> Big stories. Little chapters.
             </p>
           </nav>
         </div>

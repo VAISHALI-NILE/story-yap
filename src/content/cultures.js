@@ -10,7 +10,7 @@ export const cultures = [
     blurb: "Epics where gods argue, heroes doubt themselves and every choice has a cost.",
     description:
       "Stories from the Sanskrit epics, the Puranas and regional traditions across the Indian subcontinent. Many of these figures are worshipped today, so the stories are living tradition as well as literature.",
-    accent: "mustard",
+    accent: "gold",
     emblem: "sun",
     living: true,
   },
@@ -21,7 +21,7 @@ export const cultures = [
     blurb: "Jealous gods, clever heroes, and monsters who were not always monsters.",
     description:
       "Myths told and retold by ancient Greek poets, playwrights and mythographers — and then by the Romans, who often changed the details.",
-    accent: "dusk",
+    accent: "lapis",
     emblem: "jar",
     living: false,
   },
@@ -32,7 +32,7 @@ export const cultures = [
     blurb: "Sun goddesses, shape-shifting foxes and spirits living in everyday things.",
     description:
       "Myths from Japan's oldest chronicles alongside centuries of folk belief. Shinto kami such as Amaterasu are still honoured at shrines today.",
-    accent: "terracotta",
+    accent: "oxblood",
     emblem: "kitsune",
     living: true,
   },
@@ -43,7 +43,7 @@ export const cultures = [
     blurb: "A doomed world tree, a one-eyed wanderer and a trickster who can't help himself.",
     description:
       "Myths of the pre-Christian Scandinavian peoples, mostly preserved in Icelandic manuscripts written down in the 1200s — after the region had become Christian.",
-    accent: "sage",
+    accent: "verdigris",
     emblem: "hammer",
     living: false,
   },
@@ -54,7 +54,7 @@ export const cultures = [
     blurb: "Gods with animal heads, a journey through the night and a heart on a scale.",
     description:
       "Beliefs that developed over three thousand years of ancient Egyptian history, recorded in tomb inscriptions, papyri and temple walls.",
-    accent: "mustard",
+    accent: "gold",
     emblem: "anubis",
     living: false,
   },
@@ -65,7 +65,7 @@ export const cultures = [
     blurb: "Ten suns, an elixir of immortality and a rabbit who lives on the moon.",
     description:
       "Myths and legends recorded in early Chinese texts and kept alive through festivals, opera and family storytelling.",
-    accent: "terracotta",
+    accent: "oxblood",
     emblem: "moon-rabbit",
     living: true,
   },
@@ -76,7 +76,7 @@ export const cultures = [
     blurb: "Otherworlds, shape-shifters and heroes from Ireland, Wales and beyond.",
     description:
       "Medieval Irish and Welsh literature and the folklore of Celtic-speaking regions. Stories are in preparation.",
-    accent: "sage",
+    accent: "verdigris",
     emblem: "spiral",
     living: true,
   },
@@ -87,7 +87,7 @@ export const cultures = [
     blurb: "Tricksters, sky gods and the storytellers who kept them alive.",
     description:
       "Africa holds thousands of distinct oral traditions. We name the specific people and region for every story rather than treating the continent as one culture.",
-    accent: "mustard",
+    accent: "gold",
     emblem: "spider",
     living: true,
   },
@@ -98,7 +98,7 @@ export const cultures = [
     blurb: "Traditions that belong to living nations — told with their permission and voices.",
     description:
       "Many Indigenous stories are sacred or belong to specific communities. We are building this section slowly, with community sources, rather than retelling stories we have no right to tell.",
-    accent: "terracotta",
+    accent: "oxblood",
     emblem: "feather",
     living: true,
   },
@@ -108,7 +108,7 @@ export const cultures = [
     label: "Other World Cultures",
     blurb: "Everything else on the map — and there's a lot of map.",
     description: "Stories from cultures not yet listed above. Coming chapter by chapter.",
-    accent: "sage",
+    accent: "verdigris",
     emblem: "compass",
     living: true,
   },
@@ -138,10 +138,10 @@ export const storyKinds = {
 
 // The six cards on the homepage "Pick your curiosity" section.
 export const homeCategories = [
-  { id: "india", title: "Indian Mythology", href: "/explore?culture=india", filter: { culture: "india" }, emblem: "karna-portrait", accent: "mustard", blurb: "Epics where even the heroes have doubts." },
-  { id: "greece", title: "Greek Mythology", href: "/explore?culture=greece", filter: { culture: "greece" }, emblem: "medusa-portrait", accent: "dusk", blurb: "Gods behaving badly, monsters with backstories." },
-  { id: "japan", title: "Japanese Folklore", href: "/explore?culture=japan", filter: { culture: "japan" }, emblem: "kitsune", accent: "terracotta", blurb: "Foxes, kami and a sun that hid in a cave." },
-  { id: "norse", title: "Norse Mythology", href: "/explore?culture=norse", filter: { culture: "norse" }, emblem: "hammer", accent: "sage", blurb: "Frost, ravens and the end of the world (and after)." },
-  { id: "egypt", title: "Egyptian Mythology", href: "/explore?culture=egypt", filter: { culture: "egypt" }, emblem: "anubis", accent: "mustard", blurb: "A jackal guide and a heart weighed against a feather." },
-  { id: "folklore", title: "World Folklore", href: "/explore?topic=folklore", filter: { topic: "folklore" }, emblem: "spider", accent: "sage", blurb: "Tricksters and moon-dwellers from everywhere." },
+  { id: "india", title: "Indian Mythology", href: "/explore?culture=india", filter: { culture: "india" }, emblem: "karna-portrait", accent: "gold", blurb: "Epics where even the heroes have doubts." },
+  { id: "greece", title: "Greek Mythology", href: "/explore?culture=greece", filter: { culture: "greece" }, emblem: "medusa-portrait", accent: "lapis", blurb: "Gods behaving badly, monsters with backstories." },
+  { id: "japan", title: "Japanese Folklore", href: "/explore?culture=japan", filter: { culture: "japan" }, emblem: "kitsune", accent: "oxblood", blurb: "Foxes, kami and a sun that hid in a cave." },
+  { id: "norse", title: "Norse Mythology", href: "/explore?culture=norse", filter: { culture: "norse" }, emblem: "hammer", accent: "verdigris", blurb: "Frost, ravens and the end of the world (and after)." },
+  { id: "egypt", title: "Egyptian Mythology", href: "/explore?culture=egypt", filter: { culture: "egypt" }, emblem: "anubis", accent: "gold", blurb: "A jackal guide and a heart weighed against a feather." },
+  { id: "folklore", title: "World Folklore", href: "/explore?topic=folklore", filter: { topic: "folklore" }, emblem: "spider", accent: "verdigris", blurb: "Tricksters and moon-dwellers from everywhere." },
 ];

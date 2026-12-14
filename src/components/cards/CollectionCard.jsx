@@ -13,7 +13,7 @@ export default function CollectionCard({ collection, storyCount, minutes, classN
         <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden frame transition-transform duration-300 group-hover:-translate-y-1" style={{ backgroundColor: bg }}>
           <div className="absolute inset-0 hatch opacity-40" aria-hidden="true" />
           <Illustration name={collection.illustration} accent={collection.accent === "gold" ? "oxblood" : "gold"} className="relative h-[78%] w-[78%]" />
-          <span className="absolute bottom-3 left-3 border border-ink bg-paper px-3 py-1 label text-ink">
+          <span className="absolute bottom-3 left-3 z-10 border border-ink bg-paper px-3 py-1 label text-ink">
             {storyCount} {storyCount === 1 ? "story" : "stories"} · {minutes} min
           </span>
         </div>

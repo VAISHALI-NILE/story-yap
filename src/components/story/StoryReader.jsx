@@ -6,6 +6,11 @@ import BlockRenderer from "./blocks/BlockRenderer";
 import { Label, Note } from "../ui/Label";
 import { Asterisk } from "../doodles/Doodles";
 import { useLibrary, recordVisit, recordProgress, toggleSavedStory, isSaved } from "@/lib/library-store";
+import { motion, useInView } from "motion/react";
+import { getSceneScript } from "@/content/scenes";
+import ChapterTableau from "./scenes/ChapterTableau";
+import StoryCompanion from "./scenes/StoryCompanion";
+import { Medallion } from "./scenes/Protagonist";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -41,6 +46,8 @@ export default function StoryReader({ story, context, intro, ending }) {
   const touch = useRef(null);
   const lib = useLibrary();
   const saved = isSaved(lib, story.id);
+  const script = getSceneScript(story.slug);
+  const reading = useInView(articleRef, { margin: "-35% 0px -35% 0px" });
 
   // Remember the visit, and honour ?chapter=N deep links.
   useEffect(() => {
@@ -158,7 +165,11 @@ export default function StoryReader({ story, context, intro, ending }) {
             aria-controls="story-toc"
             className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left"
           >
-            <List className="h-5 w-5 shrink-0" aria-hidden="true" />
+            {script ? (
+              <Medallion protagonist={script.protagonist} mood={script.chapters[current]?.mood} className="h-10 w-8 shrink-0" sizes="32px" />
+            ) : (
+              <List className="h-5 w-5 shrink-0" aria-hidden="true" />
+            )}
             <span className="min-w-0">
               <span className="label block text-oxblood">
                 Ch. {current + 1}/{total}
@@ -235,15 +246,21 @@ export default function StoryReader({ story, context, intro, ending }) {
 
       {intro}
 
+      <StoryCompanion script={script} current={current} percent={percent} visible={reading} />
+
       <article ref={articleRef} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-label={story.title} className="px-4 sm:px-6">
         {chaptersToShow.map(([chapter, i]) => (
-          <section
+          <motion.section
             key={chapter.id}
+            initial={mode === "chapters" ? { opacity: 0, y: 24 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             id={`chapter-${i + 1}`}
             tabIndex={-1}
             aria-labelledby={`chapter-${i + 1}-title`}
-            className={`scroll-mt-24 pt-16 outline-none sm:pt-20 ${mode === "chapters" ? "animate-rise" : ""}`}
+            className="scroll-mt-24 pt-16 outline-none sm:pt-20"
           >
+            <ChapterTableau script={script} beat={script?.chapters[i]} index={i} />
             <ChapterHeading chapter={chapter} index={i} total={total} titleId={`chapter-${i + 1}-title`} />
             <BlockRenderer blocks={chapter.blocks} context={context} />
             {mode === "scroll" && i < total - 1 && (
@@ -253,7 +270,7 @@ export default function StoryReader({ story, context, intro, ending }) {
                 <Asterisk className="h-4 w-4" />
               </div>
             )}
-          </section>
+          </motion.section>
         ))}
 
         {mode === "chapters" && (

@@ -1,3 +1,4 @@
+import Reveal from "@/components/motion/Reveal";
 import Link from "next/link";
 import Hero from "@/components/home/Hero";
 import CultureRibbon from "@/components/home/CultureRibbon";
@@ -49,13 +50,12 @@ export default async function HomePage() {
       <CultureRibbon cultures={cultures.slice(0, 8)} />
 
       {/* Pick your curiosity */}
-      <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8" aria-labelledby="curiosity">
+      <Reveal as="section" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8" aria-labelledby="curiosity">
         <SectionHeading number="1" kicker="Start anywhere" id="curiosity" title="Pick your curiosity" intro="Six doors into the archive. Each one opens onto gods, monsters, tricksters and the people who told their stories." note="no wrong answers here" />
         <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
           {homeCategories.map((cat, i) => (
+            <Reveal key={cat.id} delay={(i % 3) * 0.12}>
             <CultureCard
-              key={cat.id}
-              index={i}
               title={cat.title}
               blurb={cat.blurb}
               href={cat.href}
@@ -63,12 +63,13 @@ export default async function HomePage() {
               accent={cat.accent}
               count={filterStories(stories, cat.filter).length}
             />
+            </Reveal>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Featured */}
-      <section className="mx-auto mt-28 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="featured">
+      <Reveal as="section" className="mx-auto mt-28 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="featured">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading number="2" kicker="This month's chapters" id="featured" title="Featured stories" />
           <ButtonLink href="/explore" variant="ghost">All stories →</ButtonLink>
@@ -95,18 +96,18 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Tiny discovery */}
-      <section className="mt-28 bg-verdigris/45 py-20 border-y border-ink" aria-labelledby="discovery">
+      <Reveal as="section" className="mt-28 bg-verdigris/45 py-20 border-y border-ink" aria-labelledby="discovery">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading number="3" kicker="Thirty seconds, tops" id="discovery" title="Today's tiny discovery" align="center" className="mb-12" />
           {daily && <TinyDiscovery discoveries={daily.list} startIndex={daily.index} storySlugs={storySlugs} />}
         </div>
-      </section>
+      </Reveal>
 
       {/* Continue exploring */}
-      <section className="mx-auto mt-24 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="continue">
+      <Reveal as="section" className="mx-auto mt-24 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="continue">
         <ContinueReading stories={stories} />
         <SectionHeading number="4" kicker="Curated reading paths" id="continue" title="Continue exploring" intro="Collections group stories that belong together — by epic, by theme, or by the expressions they gave us." />
         <div className="mt-12 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -133,7 +134,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

@@ -96,6 +96,15 @@ Story covers and character portraits can show painted "plates" generated with th
 
 The SVG drawings remain for comics, icons and fallbacks. See `/styleguide`.
 
+## Living scenes and motion
+
+Each story's protagonist lives inside it while you read. Animations use Framer Motion (the `motion` package).
+
+- **Chapter tableaux:** every chapter opens with a curtain drawing back on an animated scene: dawn, river, storm, arrows, arena, cave, sea, fire, night, web or stone. The protagonist enters in a pose that fits the moment (rise, drift, stand, recoil, bow, turn, hide or watch). Scenes are SVG in the gallery palette (`src/components/story/scenes/`).
+- **Companion:** on wide screens the protagonist follows the text in the margin along a gold thread of chapters. They react to each chapter with a mood (calm, glow, tense, sorrow, wonder or sly) and say one short line. On phones the avatar sits in the reading bar and the line appears in the tableau.
+- **Script:** `src/content/scenes.js` gives each story's protagonist and one beat per chapter (scene, pose, mood, line). Lines are labelled "retold" and must agree with the chapter and its sources. Figures sacred in living traditions (such as Amaterasu) appear but are not given words; the tests enforce this.
+- **Elsewhere:** home sections and story illustrations rise into view, hero plates are hung one by one, and pages ease in. Readers whose system asks for reduced motion get fades only (`MotionConfig reducedMotion="user"`). Story text is never hidden behind an animation.
+
 ## Content and accuracy
 
 - Every story is labelled with what kind of material it is (mythology, folklore, epic, history and legend, expression, symbol). Living traditions are flagged.

@@ -62,3 +62,18 @@ Use a key from the illustration library (see `/styleguide`). New drawings go in 
 3. Never invent citations. Leave `url` empty until a link has been checked; the tests enforce this for unreviewed stories.
 4. Name the specific people and region ("Akan, Ghana"), not just a continent.
 5. For living, sacred or Indigenous traditions, seek community sources and review before publishing.
+
+## Scene script (protagonist and chapter beats)
+
+Every story needs an entry in `src/content/scenes.js` with one beat per chapter, in order. The tests fail if the counts differ.
+
+```js
+"story-slug": {
+  protagonist: { name: "Karna", illustration: "karna-portrait", accent: "gold" },
+  voice: "character", // or "narrator" for figures sacred in a living tradition
+  chapters: [{ scene: "dawn", pose: "rise", mood: "glow", line: "One short sentence." }],
+}
+```
+
+- `line` is a retold aside in the protagonist's voice, under 110 characters. It must not add facts that the chapter and its sources don't support.
+- Use `voice: "narrator"` for deities and figures worshipped today. They appear in the scene, but the line is plain narration.

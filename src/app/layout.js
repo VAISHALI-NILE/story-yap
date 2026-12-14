@@ -4,6 +4,7 @@ import InkDefs from "@/components/illustrations/InkDefs";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import LibrarySync from "@/components/library/LibrarySync";
+import MotionProvider from "@/components/motion/MotionProvider";
 import { site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -57,11 +58,13 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main" className="relative">
-          {children}
-        </main>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main" className="relative">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
         <LibrarySync />
       </body>
     </html>

@@ -3,11 +3,18 @@ import { ButtonLink } from "../ui/Button";
 import { Label } from "../ui/Label";
 import { Squiggle } from "../doodles/Doodles";
 import { Shuffle, ArrowRight } from "lucide-react";
+import * as motion from "motion/react-client";
 
 // A plate hung on the gallery wall, with its catalogue placard underneath.
-function Exhibit({ name, accent, title, culture, no, arched = false, className = "", priority = false, sizes }) {
+function Exhibit({ name, accent, title, culture, no, arched = false, className = "", priority = false, sizes, order = 0 }) {
   return (
-    <figure className={`absolute ${className}`}>
+    <motion.figure
+      className={`absolute ${className}`}
+      initial={{ opacity: 0, y: -40, rotate: order % 2 ? 4 : -4 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
+      transition={{ type: "spring", stiffness: 70, damping: 12, delay: 0.25 + order * 0.18 }}
+      whileHover={{ y: -6, scale: 1.03 }}
+    >
       <div
         className={`${arched ? "niche" : "frame"} relative h-full w-full overflow-hidden bg-paper-light shadow-mount-lg`}
         style={{ backgroundColor: accentColors[accent] }}
@@ -29,7 +36,7 @@ function Exhibit({ name, accent, title, culture, no, arched = false, className =
           {culture} · Cat. {no}
         </span>
       </figcaption>
-    </figure>
+    </motion.figure>
   );
 }
 
@@ -67,11 +74,11 @@ export default function Hero({ storyCount, cultureCount }) {
         {/* Gallery wall */}
         <div className="relative mx-auto h-[25rem] w-full max-w-[34rem] xs:h-[28rem] sm:h-[34rem] lg:h-[38rem]" role="group" aria-label="Plates from the collection">
           <div className="absolute inset-x-[6%] inset-y-[4%] border border-gold/60 bg-paper-deep/60" aria-hidden="true" />
-          <Exhibit name="karna-portrait" accent="gold" title="Karna" culture="India" no="001" arched priority sizes="(min-width: 1024px) 20rem, 55vw" className="left-[29%] top-[2%] h-[56%] w-[42%]" />
-          <Exhibit name="medusa-portrait" accent="verdigris" title="Medusa" culture="Greece" no="014" sizes="(min-width: 1024px) 13rem, 35vw" className="left-[1%] top-[30%] h-[36%] w-[27%]" />
-          <Exhibit name="kitsune" accent="oxblood" title="Kitsune" culture="Japan" no="027" sizes="(min-width: 1024px) 13rem, 35vw" className="right-[1%] top-[24%] h-[36%] w-[27%]" />
-          <Exhibit name="anubis" accent="lapis" title="Anubis" culture="Egypt" no="031" sizes="(min-width: 1024px) 13rem, 35vw" className="left-[14%] top-[72%] h-[24%] w-[30%]" />
-          <Exhibit name="jar" accent="gold" title="Pandora's jar" culture="Greece" no="019" sizes="(min-width: 1024px) 13rem, 35vw" className="right-[14%] top-[70%] h-[24%] w-[28%]" />
+          <Exhibit name="karna-portrait" order={0} accent="gold" title="Karna" culture="India" no="001" arched priority sizes="(min-width: 1024px) 20rem, 55vw" className="left-[29%] top-[2%] h-[56%] w-[42%]" />
+          <Exhibit name="medusa-portrait" order={1} accent="verdigris" title="Medusa" culture="Greece" no="014" sizes="(min-width: 1024px) 13rem, 35vw" className="left-[1%] top-[30%] h-[36%] w-[27%]" />
+          <Exhibit name="kitsune" order={2} accent="oxblood" title="Kitsune" culture="Japan" no="027" sizes="(min-width: 1024px) 13rem, 35vw" className="right-[1%] top-[24%] h-[36%] w-[27%]" />
+          <Exhibit name="anubis" order={3} accent="lapis" title="Anubis" culture="Egypt" no="031" sizes="(min-width: 1024px) 13rem, 35vw" className="left-[14%] top-[72%] h-[24%] w-[30%]" />
+          <Exhibit name="jar" order={4} accent="gold" title="Pandora's jar" culture="Greece" no="019" sizes="(min-width: 1024px) 13rem, 35vw" className="right-[14%] top-[70%] h-[24%] w-[28%]" />
         </div>
       </div>
     </section>

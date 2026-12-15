@@ -30,7 +30,7 @@ export const characters = [
     storyIds: ["karna"],
     relatedCharacterIds: ["arjuna", "kunti", "duryodhana", "krishna", "surya"],
     illustration: "karna-portrait",
-    accent: "mustard",
+    accent: "gold",
   },
   {
     id: "arjuna",
@@ -56,7 +56,7 @@ export const characters = [
     storyIds: ["arjuna-birds-eye", "karna"],
     relatedCharacterIds: ["krishna", "karna", "drona", "kunti"],
     illustration: "arjuna-portrait",
-    accent: "dusk",
+    accent: "lapis",
   },
   {
     id: "krishna",
@@ -81,7 +81,7 @@ export const characters = [
     storyIds: ["karna"],
     relatedCharacterIds: ["arjuna", "karna", "kunti"],
     illustration: "krishna-portrait",
-    accent: "dusk",
+    accent: "lapis",
     living: true,
   },
   {
@@ -107,7 +107,7 @@ export const characters = [
     storyIds: ["karna"],
     relatedCharacterIds: ["karna", "arjuna", "surya"],
     illustration: "kunti-portrait",
-    accent: "terracotta",
+    accent: "oxblood",
   },
   {
     id: "duryodhana",
@@ -130,7 +130,7 @@ export const characters = [
     storyIds: ["karna"],
     relatedCharacterIds: ["karna", "arjuna"],
     illustration: "duryodhana-portrait",
-    accent: "terracotta",
+    accent: "oxblood",
   },
   {
     id: "surya",
@@ -153,7 +153,7 @@ export const characters = [
     storyIds: ["karna"],
     relatedCharacterIds: ["karna", "kunti", "amaterasu"],
     illustration: "sun",
-    accent: "mustard",
+    accent: "gold",
     living: true,
   },
   {
@@ -177,7 +177,7 @@ export const characters = [
     storyIds: ["arjuna-birds-eye"],
     relatedCharacterIds: ["arjuna", "karna"],
     illustration: "drona-portrait",
-    accent: "sage",
+    accent: "verdigris",
   },
 
   // --------------------------------------------------------------- Greece
@@ -205,7 +205,7 @@ export const characters = [
     storyIds: ["medusa"],
     relatedCharacterIds: ["perseus", "athena", "zeus"],
     illustration: "medusa-portrait",
-    accent: "sage",
+    accent: "verdigris",
   },
   {
     id: "athena",
@@ -230,7 +230,7 @@ export const characters = [
     storyIds: ["medusa", "trojan-horse"],
     relatedCharacterIds: ["zeus", "medusa", "perseus", "odysseus"],
     illustration: "athena-portrait",
-    accent: "dusk",
+    accent: "lapis",
   },
   {
     id: "perseus",
@@ -253,7 +253,7 @@ export const characters = [
     storyIds: ["medusa"],
     relatedCharacterIds: ["medusa", "athena", "zeus"],
     illustration: "perseus-portrait",
-    accent: "terracotta",
+    accent: "oxblood",
   },
   {
     id: "zeus",
@@ -277,7 +277,7 @@ export const characters = [
     storyIds: ["pandora", "medusa"],
     relatedCharacterIds: ["athena", "pandora", "perseus"],
     illustration: "zeus-portrait",
-    accent: "mustard",
+    accent: "gold",
   },
   {
     id: "pandora",
@@ -300,7 +300,7 @@ export const characters = [
     storyIds: ["pandora"],
     relatedCharacterIds: ["zeus", "athena"],
     illustration: "pandora-portrait",
-    accent: "terracotta",
+    accent: "oxblood",
   },
   {
     id: "achilles",
@@ -323,7 +323,7 @@ export const characters = [
     storyIds: ["achilles-heel", "trojan-horse"],
     relatedCharacterIds: ["odysseus", "athena"],
     illustration: "achilles-portrait",
-    accent: "terracotta",
+    accent: "oxblood",
   },
   {
     id: "odysseus",
@@ -345,7 +345,7 @@ export const characters = [
     storyIds: ["trojan-horse"],
     relatedCharacterIds: ["athena", "achilles"],
     illustration: "odysseus-portrait",
-    accent: "dusk",
+    accent: "lapis",
   },
 
   // ---------------------------------------------------------------- Norse
@@ -371,7 +371,7 @@ export const characters = [
     storyIds: ["loki", "ragnarok"],
     relatedCharacterIds: ["odin", "thor", "kitsune", "anansi"],
     illustration: "loki-portrait",
-    accent: "sage",
+    accent: "verdigris",
   },
   {
     id: "odin",
@@ -395,7 +395,7 @@ export const characters = [
     storyIds: ["ragnarok", "loki"],
     relatedCharacterIds: ["thor", "loki"],
     illustration: "odin-portrait",
-    accent: "dusk",
+    accent: "lapis",
   },
   {
     id: "thor",
@@ -420,7 +420,7 @@ export const characters = [
     storyIds: ["loki", "ragnarok"],
     relatedCharacterIds: ["odin", "loki"],
     illustration: "thor-portrait",
-    accent: "terracotta",
+    accent: "oxblood",
   },
 
   // ---------------------------------------------------------------- Japan
@@ -446,7 +446,7 @@ export const characters = [
     storyIds: ["amaterasu"],
     relatedCharacterIds: ["susanoo", "change", "surya"],
     illustration: "amaterasu-portrait",
-    accent: "mustard",
+    accent: "gold",
     living: true,
   },
   {
@@ -469,7 +469,7 @@ export const characters = [
     storyIds: ["amaterasu"],
     relatedCharacterIds: ["amaterasu", "loki"],
     illustration: "susanoo-portrait",
-    accent: "dusk",
+    accent: "lapis",
     living: true,
   },
   {
@@ -491,7 +491,7 @@ export const characters = [
     storyIds: ["kitsune"],
     relatedCharacterIds: ["loki", "anansi", "amaterasu"],
     illustration: "kitsune",
-    accent: "terracotta",
+    accent: "oxblood",
     kind: "creature",
   },
 
@@ -518,7 +518,7 @@ export const characters = [
     storyIds: ["anubis"],
     relatedCharacterIds: ["odin"],
     illustration: "anubis",
-    accent: "mustard",
+    accent: "gold",
   },
 
   // ---------------------------------------------------------------- China
@@ -543,7 +543,7 @@ export const characters = [
     storyIds: ["change"],
     relatedCharacterIds: ["amaterasu"],
     illustration: "change-portrait",
-    accent: "dusk",
+    accent: "lapis",
     living: true,
   },
 
@@ -568,7 +568,7 @@ export const characters = [
     storyIds: ["anansi"],
     relatedCharacterIds: ["loki", "kitsune"],
     illustration: "spider",
-    accent: "mustard",
+    accent: "gold",
     living: true,
   },
 ];

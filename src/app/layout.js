@@ -1,27 +1,27 @@
-import { Fraunces, Newsreader, Caveat, DM_Mono } from "next/font/google";
+import { Cormorant_Garamond, EB_Garamond, Cinzel, IM_Fell_English } from "next/font/google";
 import "./globals.css";
 import InkDefs from "@/components/illustrations/InkDefs";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import LibrarySync from "@/components/library/LibrarySync";
+import MotionProvider from "@/components/motion/MotionProvider";
 import { site } from "@/lib/site";
 
-const fraunces = Fraunces({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-cormorant",
   display: "swap",
 });
-const newsreader = Newsreader({
+const ebGaramond = EB_Garamond({
   subsets: ["latin"],
-  axes: ["opsz"],
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-ebgaramond",
   display: "swap",
 });
-const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
-const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
+const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-cinzel", display: "swap" });
+const fell = IM_Fell_English({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-fell", display: "swap" });
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -44,25 +44,27 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F4EFE4",
+  themeColor: "#F1EADB",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${newsreader.variable} ${caveat.variable} ${dmMono.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${ebGaramond.variable} ${cinzel.variable} ${fell.variable}`}>
       <body className="min-h-dvh antialiased">
         <InkDefs />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-mustard focus:px-4 focus:py-2 focus:font-mono focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-gold focus:px-4 focus:py-2 focus:font-caps focus:text-sm"
         >
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main" className="relative">
-          {children}
-        </main>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main" className="relative">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
         <LibrarySync />
       </body>
     </html>

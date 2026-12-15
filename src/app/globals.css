@@ -4,42 +4,35 @@
    Little Lore design tokens
    ------------------------------------------------------------------ */
 @theme {
-  --color-paper: #f4efe4;
-  --color-paper-deep: #ebe3d1;
-  --color-paper-light: #faf7f0;
-  --color-sage: #c5ce99;
-  --color-sage-deep: #8e9a5b;
-  --color-mustard: #e8b94f;
-  --color-terracotta: #a94e43;
-  --color-ink: #25231f;
-  --color-brown: #786d60;
-  --color-dusk: #9db3bf;
+  /* Museum / manuscript palette */
+  --color-paper: #f1eadb;        /* vellum */
+  --color-paper-deep: #e5dac3;   /* aged vellum */
+  --color-paper-light: #f9f5eb;  /* fresh leaf */
+  --color-ink: #1d1915;          /* iron-gall ink */
+  --color-sepia: #6a5a46;
+  --color-oxblood: #7e2a30;      /* rubric red */
+  --color-gold: #c8a45a;         /* gold leaf */
+  --color-gold-deep: #8a6a2a;
+  --color-lapis: #2b467a;
+  --color-lapis-pale: #c6d0e2;
+  --color-verdigris: #b7c6b0;
+  --color-verdigris-deep: #48685a;
 
-  --font-display: var(--font-fraunces), "Georgia", serif;
-  --font-serif: var(--font-newsreader), "Georgia", serif;
-  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-display: var(--font-cormorant), "Garamond", "Georgia", serif;
+  --font-serif: var(--font-ebgaramond), "Garamond", "Georgia", serif;
+  --font-gloss: var(--font-fell), "Georgia", serif;
+  --font-caps: var(--font-cinzel), "Trajan Pro", "Georgia", serif;
 
-  --shadow-ink: 4px 5px 0 0 #25231f;
-  --shadow-ink-sm: 2px 3px 0 0 #25231f;
-  --shadow-ink-lg: 7px 8px 0 0 #25231f;
+  /* Soft mount shadows, as if the plate sits on a gallery wall */
+  --shadow-mount-sm: 0 1px 0 rgb(29 25 21 / 0.08), 0 6px 14px -8px rgb(29 25 21 / 0.35);
+  --shadow-mount: 0 1px 0 rgb(29 25 21 / 0.08), 0 14px 28px -14px rgb(29 25 21 / 0.45);
+  --shadow-mount-lg: 0 2px 0 rgb(29 25 21 / 0.08), 0 28px 50px -22px rgb(29 25 21 / 0.55);
 
   --breakpoint-xs: 26rem;
 
-  --animate-wiggle: wiggle 0.5s ease-in-out;
-  --animate-float: float 6s ease-in-out infinite;
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  30% { transform: rotate(-3deg); }
-  60% { transform: rotate(2deg); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
-  50% { transform: translateY(-6px) rotate(var(--tilt, 0deg)); }
-}
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -61,24 +54,22 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-serif);
-    /* Paper grain: fractal noise baked into a tiny SVG */
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    /* Vellum grain: fractal noise baked into a tiny SVG */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-mustard);
+    background: var(--color-gold);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2.5px dashed var(--color-terracotta);
+    outline: 2px solid var(--color-oxblood);
     outline-offset: 3px;
-    border-radius: 6px;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 100, "WONK" 1;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -91,56 +82,82 @@
 }
 
 /* ------------------------------------------------------------------
-   Hand-drawn utilities
+   Gallery utilities
    ------------------------------------------------------------------ */
 @layer components {
-  /* Irregular outline that reads as hand-drawn */
-  .sketch {
-    border: 2px solid var(--color-ink);
-    border-radius: 255px 18px 225px 16px / 16px 225px 18px 255px;
-  }
-  .sketch-alt {
-    border: 2px solid var(--color-ink);
-    border-radius: 18px 225px 16px 255px / 255px 16px 225px 18px;
-  }
-  .sketch-soft {
-    border: 2px solid var(--color-ink);
-    border-radius: 28px 10px 32px 12px / 12px 30px 10px 28px;
-  }
-  .sketch-pill {
-    border: 2px solid var(--color-ink);
-    border-radius: 60px 50px 55px 45px / 45px 55px 50px 60px;
-  }
-
-  /* Editorial label: small uppercase mono */
-  .label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-
-  /* Tape strip for scrapbook cutouts */
-  .tape {
+  /* Mount frame: an ink rule with a gold-leaf fillet inside it */
+  .frame {
     position: relative;
+    border: 1px solid var(--color-ink);
   }
-  .tape::before {
+  .frame::after {
     content: "";
     position: absolute;
-    top: -12px;
-    left: 50%;
-    width: 78px;
-    height: 24px;
-    transform: translateX(-50%) rotate(-4deg);
-    background: rgb(232 185 79 / 0.55);
-    border-left: 2px dotted rgb(37 35 31 / 0.15);
-    border-right: 2px dotted rgb(37 35 31 / 0.15);
-    z-index: 2;
+    inset: 4px;
+    border: 1px solid rgb(200 164 90 / 0.85);
     pointer-events: none;
+    z-index: 1;
   }
-  .tape-sage::before { background: rgb(197 206 153 / 0.75); }
-  .tape-left::before { left: 18%; transform: translateX(-50%) rotate(-10deg); }
+  .frame-pill {
+    border: 1px solid var(--color-ink);
+  }
+
+  /* Arched niche for portraits */
+  .niche {
+    border: 1px solid var(--color-ink);
+    border-radius: 999px 999px 4px 4px;
+  }
+  .niche::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgb(200 164 90 / 0.9);
+    border-radius: 999px 999px 2px 2px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Photo-corner mounts, as on an archive board */
+  .mount {
+    position: relative;
+  }
+  .mount::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    z-index: 2;
+    background:
+      linear-gradient(135deg, var(--color-ink) 0 9px, transparent 9px) top left / 18px 18px no-repeat,
+      linear-gradient(225deg, var(--color-ink) 0 9px, transparent 9px) top right / 18px 18px no-repeat,
+      linear-gradient(45deg, var(--color-ink) 0 9px, transparent 9px) bottom left / 18px 18px no-repeat,
+      linear-gradient(315deg, var(--color-ink) 0 9px, transparent 9px) bottom right / 18px 18px no-repeat;
+    opacity: 0.85;
+  }
+
+  /* Museum label: small engraved capitals */
+  .label {
+    font-family: var(--font-caps);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Catalogue placard beside a plate */
+  .placard {
+    z-index: 10;
+    background: var(--color-paper-light);
+    border: 1px solid rgb(29 25 21 / 0.25);
+    box-shadow: var(--shadow-mount-sm);
+  }
+
+  /* Rubric rule: double hairline used between sections */
+  .rule-double {
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+    height: 4px;
+  }
 
   /* Crosshatch fill used for shadows and insets */
   .hatch {
@@ -159,31 +176,48 @@
     background-image: repeating-linear-gradient(transparent 0 31px, rgb(120 109 96 / 0.22) 31px 32px);
   }
 
-  /* Hand-drawn underline under inline text */
-  .scribble-underline {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'><path d='M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7' fill='none' stroke='%23A94E43' stroke-width='3' stroke-linecap='round'/></svg>");
-    background-repeat: no-repeat;
-    background-size: 100% 0.45em;
-    background-position: 0 100%;
-    padding-bottom: 0.08em;
+  /* Gold leaf catching the light */
+  .gold-leaf {
+    color: var(--color-oxblood);
+    background: linear-gradient(110deg, var(--color-oxblood) 0 38%, #e9cd8e 47%, #fff6dc 50%, #e9cd8e 53%, var(--color-oxblood) 62% 100%);
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.08em;
+    animation: leaf-shine 5.5s ease-in-out 1.6s infinite;
+  }
+
+  /* Rubric underline */
+  .rubric-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
   }
 
   /* Story prose */
   .prose-lore {
     font-family: var(--font-serif);
-    font-size: 1.15rem;
-    line-height: 1.75;
+    font-size: 1.2rem;
+    line-height: 1.72;
+    hanging-punctuation: first;
   }
   .prose-lore p + p { margin-top: 1.05em; }
+  /* Illuminated initial: rubric letter on a gold-leaf square */
   .dropcap::first-letter {
     float: left;
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 100, "WONK" 1;
     font-weight: 700;
-    font-size: 4.2em;
-    line-height: 0.82;
-    padding: 0.06em 0.12em 0 0;
-    color: var(--color-terracotta);
+    font-size: 3.9em;
+    line-height: 0.86;
+    margin: 0.06em 0.14em 0 0;
+    padding: 0.08em 0.12em 0.02em;
+    color: var(--color-oxblood);
+    background: linear-gradient(135deg, #e3c98a, #c8a45a 55%, #a98543);
+    border: 1px solid var(--color-ink);
+    box-shadow: inset 0 0 0 3px var(--color-paper-light), inset 0 0 0 4px var(--color-oxblood);
   }
 
   .no-scrollbar { scrollbar-width: none; }
@@ -193,4 +227,9 @@
 @keyframes ribbon {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes leaf-shine {
+  0% { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
 }

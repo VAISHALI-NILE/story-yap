@@ -1,13 +1,13 @@
 import Link from "next/link";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-mono text-[0.8rem] uppercase tracking-[0.12em] font-medium px-5 py-3 min-h-11 transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 font-caps text-[0.74rem] uppercase tracking-[0.16em] font-semibold px-5 py-3 min-h-11 transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none";
 
 const variants = {
-  primary: "sketch-pill bg-ink text-paper shadow-[3px_4px_0_0_#A94E43] hover:shadow-[5px_6px_0_0_#A94E43]",
-  secondary: "sketch-pill bg-paper-light text-ink shadow-ink-sm hover:shadow-ink",
-  accent: "sketch-pill bg-mustard text-ink shadow-ink-sm hover:shadow-ink",
-  ghost: "text-ink underline decoration-wavy decoration-terracotta underline-offset-4 px-1 hover:text-terracotta",
+  primary: "frame-pill bg-oxblood text-paper-light hover:bg-ink",
+  secondary: "frame-pill bg-transparent text-ink hover:bg-ink hover:text-paper-light",
+  accent: "frame-pill bg-gold text-ink hover:bg-ink hover:text-paper-light",
+  ghost: "text-ink underline decoration-gold decoration-2 underline-offset-4 px-1 hover:text-oxblood",
 };
 
 export function buttonClass(variant = "primary", className = "") {

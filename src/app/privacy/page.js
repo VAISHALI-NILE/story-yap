@@ -4,7 +4,7 @@ export const metadata = { title: "Privacy", description: "What Little Lore store
 
 export default function PrivacyPage() {
   return (
-    <EditorialPage kicker="Privacy" title="What we keep (very little)" intro="Little Lore has no accounts, no ads and no tracking scripts." illustration="mirror" accent="mustard">
+    <EditorialPage kicker="Privacy" title="What we keep (very little)" intro="Little Lore has no accounts, no ads and no tracking scripts." illustration="mirror" accent="gold">
       <h2>Your library stays on your device</h2>
       <p>Saved stories, bookmarked characters, reading progress and recently explored stories are stored in your browser&apos;s local storage, together with a random guest id. You can clear them from My Library or by clearing your browser data.</p>
       <h2>Optional sync</h2>

@@ -5,7 +5,7 @@ export const metadata = { title: "About Little Lore", description: "Why Little L
 
 export default function AboutPage() {
   return (
-    <EditorialPage kicker="About" title="Big stories. Little chapters." intro="Little Lore is an illustrated archive for the curious — for anyone who has heard a name like Karna, Medusa or Ragnarök and wondered what the story actually is." illustration="spider" accent="mustard">
+    <EditorialPage kicker="About" title="Big stories. Little chapters." intro="Little Lore is an illustrated archive for the curious — for anyone who has heard a name like Karna, Medusa or Ragnarök and wondered what the story actually is." illustration="spider" accent="gold">
       <p>Most of the world&apos;s great stories live in long books, scholarly editions and half-remembered films. We retell them in short, illustrated chapters you can finish in three to seven minutes — on a commute, in a queue, before bed.</p>
       <h2>What we believe</h2>
       <ul>

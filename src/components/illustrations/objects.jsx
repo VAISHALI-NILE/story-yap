@@ -6,13 +6,13 @@
 const cos = (a) => Math.round(Math.cos(a) * 1e4) / 1e4;
 const sin = (a) => Math.round(Math.sin(a) * 1e4) / 1e4;
 
-const INK = "#25231F";
-const PAPER = "#FAF7F0";
-const ACCENT = "var(--ill-accent, #E8B94F)";
-const SAGE = "#C5CE99";
-const MUSTARD = "#E8B94F";
-const TERRA = "#A94E43";
-const DUSK = "#9DB3BF";
+const INK = "#1D1915";
+const PAPER = "#F9F5EB";
+const ACCENT = "var(--ill-accent, #C8A45A)";
+const SAGE = "#B7C6B0";
+const MUSTARD = "#C8A45A";
+const TERRA = "#7E2A30";
+const DUSK = "#C6D0E2";
 const STONE = "#A9A49A";
 const HATCH = "url(#ll-hatch)";
 const CROSS = "url(#ll-crosshatch)";
@@ -115,7 +115,7 @@ const Anubis = () => (
 const Spider = () => (
   <g>
     {/* web */}
-    <g strokeWidth="1.4" stroke="#786D60">
+    <g strokeWidth="1.4" stroke="#6A5A46">
       {rays(100, 100, 0, 96, 8)}
       {[30, 52, 74, 94].map((r) => (
         <polygon
@@ -148,7 +148,7 @@ const Spider = () => (
 const Hammer = () => (
   <g>
     <path d="M100 196 L100 96" strokeWidth="14" />
-    <path d="M100 196 L100 96" strokeWidth="9" stroke="#786D60" />
+    <path d="M100 196 L100 96" strokeWidth="9" stroke="#6A5A46" />
     <path d="M94 120 L106 126 M94 136 L106 142 M94 152 L106 158 M94 168 L106 174" strokeWidth="2" />
     <path d="M42 40 L158 40 L166 60 L158 98 L42 98 L34 60 Z" fill={STONE} />
     <path d="M42 40 L158 40 L166 60 L158 98 L42 98 L34 60 Z" fill={HATCH} />
@@ -577,7 +577,7 @@ const Crown = () => (
 
 const ChariotWheel = () => (
   <g>
-    <path d="M0 140 C40 130 60 150 100 140 C140 130 160 150 200 140 L200 200 L0 200 Z" fill="#786D60" />
+    <path d="M0 140 C40 130 60 150 100 140 C140 130 160 150 200 140 L200 200 L0 200 Z" fill="#6A5A46" />
     <path d="M0 140 C40 130 60 150 100 140 C140 130 160 150 200 140 L200 200 L0 200 Z" fill={CROSS} />
     <g>
       <circle cx="100" cy="108" r="70" fill="none" strokeWidth="10" />
@@ -586,7 +586,7 @@ const ChariotWheel = () => (
       <circle cx="100" cy="108" r="12" fill={MUSTARD} />
     </g>
     <path d="M0 140 C40 130 60 150 100 140 C140 130 160 150 200 140" strokeWidth="3" />
-    <path d="M0 152 C40 142 60 162 100 152 C140 142 160 162 200 152 L200 200 L0 200 Z" fill="#786D60" />
+    <path d="M0 152 C40 142 60 162 100 152 C140 142 160 162 200 152 L200 200 L0 200 Z" fill="#6A5A46" />
     <path d="M0 152 C40 142 60 162 100 152 C140 142 160 162 200 152" />
     <path d="M30 176 c 6 -4 12 4 18 0 M130 182 c 6 -4 12 4 18 0" />
   </g>
@@ -712,7 +712,7 @@ const Python = () => (
 
 const Pit = () => (
   <g>
-    <path d="M0 80 L200 80 L200 200 L0 200 Z" fill="#786D60" />
+    <path d="M0 80 L200 80 L200 200 L0 200 Z" fill="#6A5A46" />
     <path d="M0 80 L200 80 L200 200 L0 200 Z" fill={CROSS} />
     <path d="M40 80 C40 160 160 160 160 80 Z" fill={INK} />
     <path d="M40 80 L160 80" strokeWidth="4" />
@@ -746,8 +746,8 @@ const Gourd = () => (
 
 const GumDoll = () => (
   <g>
-    <path d="M70 196 L80 120 L120 120 L130 196 Z" fill="#786D60" />
-    <circle cx="100" cy="90" r="34" fill="#786D60" />
+    <path d="M70 196 L80 120 L120 120 L130 196 Z" fill="#6A5A46" />
+    <circle cx="100" cy="90" r="34" fill="#6A5A46" />
     <path d="M70 196 L80 120 L120 120 L130 196 Z" fill={CROSS} />
     <path d="M86 84 c 4 -4 8 -4 12 0 M104 84 c 4 -4 8 -4 12 0 M90 104 l20 0" strokeWidth="2.5" />
     <path d="M80 140 L50 120 M120 140 L150 128" strokeWidth="6" />

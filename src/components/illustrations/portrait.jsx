@@ -7,9 +7,9 @@
 const cos = (a) => Math.round(Math.cos(a) * 1e4) / 1e4;
 const sin = (a) => Math.round(Math.sin(a) * 1e4) / 1e4;
 
-const INK = "#25231F";
-const PAPER = "#FAF7F0";
-const ACCENT = "var(--ill-accent, #E8B94F)";
+const INK = "#1D1915";
+const PAPER = "#F9F5EB";
+const ACCENT = "var(--ill-accent, #C8A45A)";
 const HATCH = "url(#ll-hatch)";
 const CROSS = "url(#ll-crosshatch)";
 
@@ -58,13 +58,13 @@ const hairStyles = {
       ].map((d, i) => (
         <g key={i}>
           <path d={d} strokeWidth="5" />
-          <path d={d} stroke="var(--color-sage, #C5CE99)" strokeWidth="2" />
+          <path d={d} stroke="var(--color-verdigris, #B7C6B0)" strokeWidth="2" />
         </g>
       ))}
       {[[46, 18], [94, 4], [144, 10], [172, 44], [24, 62], [30, 130], [62, 166]].map(([x, y], i) => (
         <g key={`h${i}`}>
-          <ellipse cx={x} cy={y} rx="6" ry="4.5" fill="var(--color-sage, #C5CE99)" />
-          <path d={`M${x - 6} ${y} l -6 -2 m 6 2 l -6 3`} strokeWidth="1.5" stroke="#A94E43" />
+          <ellipse cx={x} cy={y} rx="6" ry="4.5" fill="var(--color-verdigris, #B7C6B0)" />
+          <path d={`M${x - 6} ${y} l -6 -2 m 6 2 l -6 3`} strokeWidth="1.5" stroke="#7E2A30" />
         </g>
       ))}
     </g>
@@ -90,7 +90,7 @@ const headgear = {
     <g>
       <path d="M84 48 L88 26 L112 20 L136 26 L140 52 C122 44 102 44 84 48 Z" fill={ACCENT} />
       <path d="M112 22 C108 6 118 -2 126 4" />
-      <path d="M120 2 C112 -8 140 -12 138 2 C136 12 122 12 120 2 Z" fill="var(--color-sage, #C5CE99)" />
+      <path d="M120 2 C112 -8 140 -12 138 2 C136 12 122 12 120 2 Z" fill="var(--color-verdigris, #B7C6B0)" />
       <circle cx="129" cy="3" r="4" fill="#2f5d73" />
     </g>
   ),
@@ -117,7 +117,7 @@ const headgear = {
     <g>
       <path d="M56 100 C52 60 80 34 116 36 C138 38 148 54 146 74 L128 72 L126 96 L112 98 C104 108 104 118 108 130 L84 152 C70 140 58 122 56 100 Z" fill="#A9A49A" />
       <path d="M56 100 C52 60 80 34 116 36 C138 38 148 54 146 74 L128 72 L126 96 L112 98 C104 108 104 118 108 130 L84 152 C70 140 58 122 56 100 Z" fill={HATCH} />
-      <path d="M62 50 C70 14 120 0 150 20 C130 18 100 22 80 44" fill="#A94E43" />
+      <path d="M62 50 C70 14 120 0 150 20 C130 18 100 22 80 44" fill="#7E2A30" />
       <path d="M66 46 C76 22 112 10 142 20" strokeDasharray="2 5" />
     </g>
   ),
@@ -133,8 +133,8 @@ const headgear = {
   ),
   "wide-hat": (
     <g>
-      <path d="M20 70 C60 52 150 46 186 64 C170 74 120 72 100 70 C70 70 40 76 20 70 Z" fill="#786D60" />
-      <path d="M68 62 C70 30 90 14 112 14 C132 16 142 34 142 58" fill="#786D60" />
+      <path d="M20 70 C60 52 150 46 186 64 C170 74 120 72 100 70 C70 70 40 76 20 70 Z" fill="#6A5A46" />
+      <path d="M68 62 C70 30 90 14 112 14 C132 16 142 34 142 58" fill="#6A5A46" />
       <path d="M68 62 C70 30 90 14 112 14 C132 16 142 34 142 58" fill={HATCH} />
     </g>
   ),
@@ -142,7 +142,7 @@ const headgear = {
     <g>
       <path d="M66 70 C80 44 110 38 140 48" />
       {[[72, 62], [82, 52], [94, 46], [108, 43], [122, 44], [134, 47]].map(([x, y], i) => (
-        <ellipse key={i} cx={x} cy={y - 5} rx="7" ry="3.5" transform={`rotate(${-30 + i * 8} ${x} ${y - 5})`} fill="var(--color-sage, #C5CE99)" />
+        <ellipse key={i} cx={x} cy={y - 5} rx="7" ry="3.5" transform={`rotate(${-30 + i * 8} ${x} ${y - 5})`} fill="var(--color-verdigris, #B7C6B0)" />
       ))}
     </g>
   ),
@@ -171,7 +171,7 @@ const beards = {
   long: (
     <path d="M98 140 C96 160 104 190 126 196 C130 180 146 172 144 150 C144 140 144 132 141 128 C134 136 126 142 116 144 C110 144 104 143 98 140 Z" fill={CROSS} />
   ),
-  red: <path d="M100 145 C102 162 120 168 136 154 C143 146 145 134 141 128 L136 132 C128 140 112 146 100 145 Z" fill="#A94E43" />,
+  red: <path d="M100 145 C102 162 120 168 136 154 C143 146 145 134 141 128 L136 132 C128 140 112 146 100 145 Z" fill="#7E2A30" />,
 };
 
 // ---------------------------------------------------------- attributes
@@ -233,14 +233,14 @@ const extras = {
   sword: (
     <g>
       <path d="M182 196 L168 60" strokeWidth="5" />
-      <path d="M182 196 L168 60" strokeWidth="2" stroke="#FAF7F0" />
+      <path d="M182 196 L168 60" strokeWidth="2" stroke="#F9F5EB" />
       <path d="M160 168 L192 164" strokeWidth="5" />
     </g>
   ),
   lightning: <path d="M178 6 L156 64 L174 62 L150 128 L192 52 L172 56 L192 6 Z" fill={ACCENT} />,
   "jar-small": (
     <g transform="translate(150 120)">
-      <path d="M6 0 L30 0 L28 8 C42 16 44 50 32 72 L4 72 C-8 50 -6 16 8 8 Z" fill="#A94E43" />
+      <path d="M6 0 L30 0 L28 8 C42 16 44 50 32 72 L4 72 C-8 50 -6 16 8 8 Z" fill="#7E2A30" />
       <path d="M2 30 L36 30" strokeDasharray="3 4" />
     </g>
   ),
@@ -259,7 +259,7 @@ const extras = {
   hammer: (
     <g>
       <path d="M176 196 L176 128" strokeWidth="8" />
-      <path d="M176 196 L176 128" strokeWidth="4" stroke="#786D60" />
+      <path d="M176 196 L176 128" strokeWidth="4" stroke="#6A5A46" />
       <rect x="150" y="96" width="52" height="34" rx="4" fill="#A9A49A" />
       <rect x="150" y="96" width="52" height="34" rx="4" fill={HATCH} />
     </g>
@@ -267,20 +267,20 @@ const extras = {
   snake: (
     <g>
       <path d="M40 196 C60 170 30 160 52 140 C70 124 50 110 30 116" strokeWidth="7" />
-      <path d="M40 196 C60 170 30 160 52 140 C70 124 50 110 30 116" strokeWidth="3.5" stroke="var(--color-sage, #C5CE99)" />
-      <ellipse cx="28" cy="116" rx="7" ry="5" fill="var(--color-sage, #C5CE99)" />
-      <path d="M21 116 l -8 -3 m 8 3 l -8 3" stroke="#A94E43" strokeWidth="1.5" />
+      <path d="M40 196 C60 170 30 160 52 140 C70 124 50 110 30 116" strokeWidth="3.5" stroke="var(--color-verdigris, #B7C6B0)" />
+      <ellipse cx="28" cy="116" rx="7" ry="5" fill="var(--color-verdigris, #B7C6B0)" />
+      <path d="M21 116 l -8 -3 m 8 3 l -8 3" stroke="#7E2A30" strokeWidth="1.5" />
     </g>
   ),
   magatama: (
     <g>
       <path d="M78 176 C96 186 120 186 136 176" strokeDasharray="1 6" strokeWidth="3" />
-      <path d="M104 182 c 8 -4 14 4 8 10 c -4 4 -10 4 -8 -4" fill="#A94E43" />
+      <path d="M104 182 c 8 -4 14 4 8 10 c -4 4 -10 4 -8 -4" fill="#7E2A30" />
     </g>
   ),
   waves: (
     <g>
-      <path d="M0 176 C20 160 40 192 60 176 C80 160 100 192 120 176 C140 160 160 192 180 176 C190 168 200 172 200 172 L200 200 L0 200 Z" fill="var(--color-dusk, #9DB3BF)" />
+      <path d="M0 176 C20 160 40 192 60 176 C80 160 100 192 120 176 C140 160 160 192 180 176 C190 168 200 172 200 172 L200 200 L0 200 Z" fill="var(--color-lapis-pale, #C6D0E2)" />
       <path d="M10 188 c 10 -6 20 6 30 0 M70 190 c 10 -6 20 6 30 0 M130 188 c 10 -6 20 6 30 0" />
     </g>
   ),
@@ -386,7 +386,7 @@ export function Portrait({
           </>
         )}
         {/* cheek mark — a little colour, like a hand-tinted print */}
-        <circle cx="120" cy="108" r="7" fill="#A94E43" fillOpacity="0.18" stroke="none" />
+        <circle cx="120" cy="108" r="7" fill="#7E2A30" fillOpacity="0.18" stroke="none" />
         {beard && beards[beard]}
         {hg && headgear[hg]}
         {front.map((e) => (
@@ -402,7 +402,7 @@ export const portraits = {
   "karna-portrait": { hair: "long", headgear: "sun-crown", extras: ["kundala", "armor"] },
   "bowed-head": { hair: "long", headgear: "sun-crown", extras: ["kundala", "armor"], eyes: "closed", tilt: 16 },
   "arjuna-portrait": { hair: "long", headgear: "tall-crown", extras: ["bow", "earring"] },
-  "krishna-portrait": { hair: "long", headgear: "peacock", extras: ["flute", "earring"], skin: "#9DB3BF" },
+  "krishna-portrait": { hair: "long", headgear: "peacock", extras: ["flute", "earring"], skin: "#8FA6CF" },
   "kunti-portrait": { hair: "veil", extras: ["earring"] },
   "duryodhana-portrait": { hair: "short", headgear: "crown", beard: "short", extras: ["mace", "earring"] },
   "drona-portrait": { hair: "bun", beard: "long", extras: ["bow"] },

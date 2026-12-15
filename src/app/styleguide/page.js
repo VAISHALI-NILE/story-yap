@@ -9,13 +9,13 @@ import { Star, Sparkle, CurlyArrow, Squiggle, ScribbleCircle, Asterisk } from "@
 export const metadata = { title: "Style guide", robots: { index: false } };
 
 const palette = [
-  ["Warm paper", "#F4EFE4", "bg-paper"],
-  ["Sage", "#C5CE99", "bg-sage"],
-  ["Mustard", "#E8B94F", "bg-mustard"],
-  ["Terracotta", "#A94E43", "bg-terracotta"],
-  ["Dark ink", "#25231F", "bg-ink"],
-  ["Muted brown", "#786D60", "bg-brown"],
-  ["Dusk (accent)", "#9DB3BF", "bg-dusk"],
+  ["Warm paper", "#F1EADB", "bg-paper"],
+  ["Sage", "#B7C6B0", "bg-verdigris"],
+  ["Mustard", "#C8A45A", "bg-gold"],
+  ["Terracotta", "#7E2A30", "bg-oxblood"],
+  ["Dark ink", "#1D1915", "bg-ink"],
+  ["Muted brown", "#6A5A46", "bg-sepia"],
+  ["Dusk (accent)", "#C6D0E2", "bg-lapis-pale"],
 ];
 
 export default function Styleguide() {
@@ -28,17 +28,17 @@ export default function Styleguide() {
         <Label>Colour</Label>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
           {palette.map(([n, hex, cls]) => (
-            <div key={n} className="sketch-soft bg-paper-light p-2">
-              <div className={`h-20 rounded-lg border-2 border-ink ${cls}`} />
+            <div key={n} className="frame bg-paper-light p-2">
+              <div className={`h-20 rounded-lg border border-ink ${cls}`} />
               <p className="mt-2 font-display font-semibold">{n}</p>
-              <p className="font-mono text-xs text-brown">{hex}</p>
+              <p className="font-caps text-xs text-sepia">{hex}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="mt-12 grid gap-6 md:grid-cols-2" aria-label="Type">
-        <div className="sketch bg-paper-light p-6">
+        <div className="frame bg-paper-light p-6">
           <Label>Display · Fraunces</Label>
           <p className="mt-2 font-display text-5xl font-semibold italic">Big stories.</p>
           <Label className="mt-6 block">Reading · Newsreader</Label>
@@ -48,7 +48,7 @@ export default function Styleguide() {
           <Label className="mt-6 block">Label · DM Mono</Label>
           <p className="label mt-2">Greek mythology · 5 min</p>
         </div>
-        <div className="sketch-alt bg-paper-light p-6">
+        <div className="frame bg-paper-light p-6">
           <Label>Buttons & stamps</Label>
           <div className="mt-4 flex flex-wrap gap-3">
             <ButtonLink href="/explore">Primary</ButtonLink>
@@ -57,16 +57,16 @@ export default function Styleguide() {
             <ButtonLink href="/explore" variant="ghost">Ghost</ButtonLink>
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Stamp color="mustard">Mythology</Stamp>
-            <Stamp color="sage">Folklore</Stamp>
-            <Stamp color="terracotta">Epic</Stamp>
-            <Stamp color="dusk">History</Stamp>
+            <Stamp color="gold">Mythology</Stamp>
+            <Stamp color="verdigris">Folklore</Stamp>
+            <Stamp color="oxblood">Epic</Stamp>
+            <Stamp color="lapis">History</Stamp>
           </div>
           <Label className="mt-6 block">Marks</Label>
-          <div className="mt-3 flex flex-wrap items-center gap-5 text-terracotta">
+          <div className="mt-3 flex flex-wrap items-center gap-5 text-oxblood">
             <Star className="h-8 w-8" />
-            <Star className="h-8 w-8 text-mustard" filled />
-            <Sparkle className="h-8 w-8 text-mustard" />
+            <Star className="h-8 w-8 text-gold" filled />
+            <Sparkle className="h-8 w-8 text-gold" />
             <Asterisk className="h-7 w-7" />
             <CurlyArrow className="h-10 w-16" />
             <Squiggle className="h-4 w-24" />
@@ -79,9 +79,9 @@ export default function Styleguide() {
         <Label>Illustration library · {names.length} drawings</Label>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8">
           {names.map((n, i) => (
-            <li key={n} className="sketch-soft bg-paper-light p-2 text-center">
-              <Illustration name={n} accent={["mustard", "sage", "terracotta", "dusk"][i % 4]} className="mx-auto aspect-square w-full" />
-              <span className="font-mono text-[0.62rem] text-brown">{n}</span>
+            <li key={n} className="frame bg-paper-light p-2 text-center">
+              <Illustration name={n} accent={["gold", "verdigris", "oxblood", "lapis"][i % 4]} className="mx-auto aspect-square w-full" />
+              <span className="font-caps text-[0.62rem] text-sepia">{n}</span>
             </li>
           ))}
         </ul>

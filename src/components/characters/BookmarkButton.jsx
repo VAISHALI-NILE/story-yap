@@ -13,9 +13,9 @@ export default function BookmarkButton({ id, kind = "character", className = "" 
       type="button"
       onClick={toggle}
       aria-pressed={on}
-      className={`inline-flex min-h-11 items-center gap-2 sketch-pill px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition hover:-translate-y-0.5 ${on ? "bg-mustard" : "bg-paper-light"} ${className}`}
+      className={`inline-flex min-h-11 items-center gap-2 frame-pill px-4 py-2 font-caps text-xs uppercase tracking-[0.12em] transition hover:-translate-y-0.5 ${on ? "bg-gold" : "bg-paper-light"} ${className}`}
     >
-      {on ? <BookmarkCheck className="h-4 w-4 text-terracotta" /> : <Bookmark className="h-4 w-4" />}
+      {on ? <BookmarkCheck className="h-4 w-4 text-oxblood" /> : <Bookmark className="h-4 w-4" />}
       {on ? labels[1] : labels[0]}
     </button>
   );

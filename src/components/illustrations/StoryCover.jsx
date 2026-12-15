@@ -1,4 +1,4 @@
-import Illustration, { accentColors } from "./Illustration";
+import Illustration, { accentColors, hasPlate } from "./Illustration";
 
 // Background motifs drawn behind the main illustration on a cover.
 // Trig rounded to 4 decimals so server and browser render identical SVG.
@@ -6,7 +6,7 @@ const cos = (a) => Math.round(Math.cos(a) * 1e4) / 1e4;
 const sin = (a) => Math.round(Math.sin(a) * 1e4) / 1e4;
 
 function Motif({ motif }) {
-  const common = { fill: "none", stroke: "#25231F", strokeLinecap: "round", strokeOpacity: 0.35, strokeWidth: 2 };
+  const common = { fill: "none", stroke: "#1D1915", strokeLinecap: "round", strokeOpacity: 0.28, strokeWidth: 1.2 };
   switch (motif) {
     case "rays":
       return (
@@ -54,41 +54,33 @@ function Motif({ motif }) {
 }
 
 /**
- * StoryCover — the illustrated "plate" used on cards and story openers.
- * An accent-coloured paper with a motif, an organic blob and the drawing.
+ * StoryCover: the framed plate used on cards and story openers.
+ * Shows the generated gallery plate for the cover subject when there is one,
+ * otherwise the engraved drawing on a tinted ground inside an oval cartouche.
  */
-export default function StoryCover({ cover = {}, title, className = "", priority = false, shape = "soft" }) {
-  const accent = cover.accent ?? "mustard";
+export default function StoryCover({ cover = {}, title, className = "", priority = false, sizes = "(min-width: 768px) 30vw, 90vw" }) {
+  const accent = cover.accent ?? "gold";
   const bg = accentColors[accent] ?? accent;
-  const radius = {
-    soft: "28px 10px 32px 12px / 12px 30px 10px 28px",
-    alt: "12px 30px 10px 28px / 28px 10px 32px 12px",
-    none: "0",
-  }[shape];
+  const alt = title ? `Plate for ${title}` : undefined;
   return (
-    <div
-      className={`relative overflow-hidden border-2 border-ink ${className}`}
-      style={{ backgroundColor: bg, borderRadius: radius }}
-      data-priority={priority || undefined}
-    >
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <Motif motif={cover.motif} />
-        <path
-          d="M60 70 C110 20 220 30 250 90 C280 150 260 240 190 260 C120 280 40 250 40 180 C40 130 30 100 60 70 Z"
-          fill="#FAF7F0"
-          fillOpacity="0.55"
-          stroke="#25231F"
-          strokeOpacity="0.5"
-          strokeWidth="1.5"
-          strokeDasharray="4 6"
-        />
-      </svg>
-      <Illustration
-        name={cover.illustration}
-        accent={accent === "mustard" ? "terracotta" : "mustard"}
-        title={title ? `Illustration for ${title}` : undefined}
-        className="relative mx-auto h-full w-[86%] py-[6%] drop-shadow-[3px_4px_0_rgba(37,35,31,0.18)]"
-      />
+    <div className={`frame overflow-hidden ${className}`} style={{ backgroundColor: bg }}>
+      {hasPlate(cover.illustration) ? (
+        <Illustration name={cover.illustration} title={alt} plate priority={priority} sizes={sizes} />
+      ) : (
+        <>
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <Motif motif={cover.motif} />
+            <ellipse cx="150" cy="150" rx="112" ry="128" fill="#F9F5EB" fillOpacity="0.6" stroke="#1D1915" strokeOpacity="0.55" strokeWidth="1.2" />
+            <ellipse cx="150" cy="150" rx="104" ry="120" fill="none" stroke="#8A6A2A" strokeOpacity="0.6" strokeWidth="1" />
+          </svg>
+          <Illustration
+            name={cover.illustration}
+            accent={accent === "gold" ? "oxblood" : "gold"}
+            title={alt}
+            className="relative mx-auto h-full w-[84%] py-[8%]"
+          />
+        </>
+      )}
     </div>
   );
 }

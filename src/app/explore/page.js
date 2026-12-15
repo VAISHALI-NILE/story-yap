@@ -17,7 +17,7 @@ export default async function ExplorePage() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SectionHeading as="h1" kicker="The archive" title="Explore every story" intro="Wander by culture, by topic, or by how many minutes you've got. Everything here is short, illustrated and sourced." note="start with a fox?" />
       <div className="mt-12">
-        <Suspense fallback={<p className="py-20 text-center font-hand text-2xl text-brown">Opening the archive…</p>}>
+        <Suspense fallback={<p className="py-20 text-center font-gloss text-2xl text-sepia">Opening the archive…</p>}>
           <ExploreClient stories={stories} cultures={cultures} topics={topics} />
         </Suspense>
       </div>

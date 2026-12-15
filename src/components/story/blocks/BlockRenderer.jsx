@@ -1,4 +1,5 @@
 "use client";
+import { motion } from "motion/react";
 import {
   NarrativeBlock,
   IllustrationBlock,
@@ -36,14 +37,26 @@ export default function BlockRenderer({ blocks = [], context }) {
         if (!Component) {
           if (process.env.NODE_ENV !== "production") {
             return (
-              <p key={i} className="mx-auto max-w-xl rounded border-2 border-dashed border-terracotta p-3 font-mono text-sm text-terracotta">
+              <p key={i} className="mx-auto max-w-xl rounded border border-dotted border-oxblood p-3 font-caps text-sm text-oxblood">
                 Unknown block type “{block.type}”
               </p>
             );
           }
           return null;
         }
-        return <Component key={i} block={block} context={context} />;
+        // Text is never hidden; illustrated blocks rise into place as you reach them.
+        if (block.type === "narrative") return <Component key={i} block={block} context={context} />;
+        return (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 32, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            <Component block={block} context={context} />
+          </motion.div>
+        );
       })}
     </div>
   );

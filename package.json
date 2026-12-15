@@ -6,6 +6,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
     "next": "^16.5.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",
@@ -27,6 +28,7 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.mjs",
+    "plates": "NODE_USE_ENV_PROXY=1 node scripts/generate-plates.mjs",
     "postinstall": "prisma generate"
   },
   "type": "module"

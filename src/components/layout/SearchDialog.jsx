@@ -101,10 +101,10 @@ export default function SearchDialog({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search Little Lore"
-        className="relative w-full max-w-2xl sketch-soft bg-paper shadow-ink-lg animate-rise"
+        className="relative w-full max-w-2xl frame bg-paper shadow-mount-lg animate-rise"
       >
-        <div className="flex items-center gap-3 border-b-2 border-dashed border-ink/30 px-4 py-3 sm:px-5">
-          <Search className="h-5 w-5 shrink-0 text-brown" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-dotted border-ink/30 px-4 py-3 sm:px-5">
+          <Search className="h-5 w-5 shrink-0 text-sepia" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -117,7 +117,7 @@ export default function SearchDialog({ open, onClose }) {
             aria-label="Search"
             aria-controls="search-results"
             aria-activedescendant={results[active] ? `sr-${results[active].type}-${results[active].id}` : undefined}
-            className="min-w-0 flex-1 bg-transparent py-2 font-display text-xl italic outline-none placeholder:text-brown/70 sm:text-2xl"
+            className="min-w-0 flex-1 bg-transparent py-2 font-display text-xl italic outline-none placeholder:text-sepia/70 sm:text-2xl"
           />
           <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full hover:bg-paper-deep" aria-label="Close search">
             <X className="h-5 w-5" />
@@ -125,9 +125,9 @@ export default function SearchDialog({ open, onClose }) {
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto px-2 py-3 sm:px-3">
-          {error && <p className="px-3 py-6 text-brown">{error}</p>}
+          {error && <p className="px-3 py-6 text-sepia">{error}</p>}
           {!error && !index && open && (
-            <p className="flex items-center gap-2 px-3 py-6 text-brown">
+            <p className="flex items-center gap-2 px-3 py-6 text-sepia">
               <Loader2 className="h-4 w-4 animate-spin" /> Opening the archive…
             </p>
           )}
@@ -140,7 +140,7 @@ export default function SearchDialog({ open, onClose }) {
                     key={s}
                     type="button"
                     onClick={() => setQuery(s)}
-                    className="sketch-pill bg-paper-light px-3 py-1.5 font-hand text-xl hover:bg-mustard"
+                    className="frame-pill bg-paper-light px-3 py-1.5 font-gloss text-xl hover:bg-gold"
                   >
                     {s}
                   </button>
@@ -149,9 +149,9 @@ export default function SearchDialog({ open, onClose }) {
             </div>
           )}
           {index && query.trim() && results.length === 0 && (
-            <p className="px-3 py-6 text-brown">
+            <p className="px-3 py-6 text-sepia">
               Nothing in the archive for <em>“{query}”</em> yet. Stories are added chapter by chapter —{" "}
-              <Link href="/explore" onClick={onClose} className="underline decoration-wavy decoration-terracotta">
+              <Link href="/explore" onClick={onClose} className="underline decoration-solid decoration-oxblood">
                 browse everything
               </Link>
               .
@@ -165,14 +165,14 @@ export default function SearchDialog({ open, onClose }) {
                     href={r.href}
                     onClick={onClose}
                     onMouseEnter={() => setActive(i)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2 transition ${i === active ? "bg-paper-deep" : ""}`}
+                    className={`flex items-center gap-3 px-3 py-2 transition ${i === active ? "bg-paper-deep" : ""}`}
                   >
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink bg-paper-light">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink bg-paper-light">
                       <Illustration name={r.illustration} accent={r.accent} className="h-10 w-10" wobble={false} strokeWidth={4} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-display text-lg font-semibold">{r.title}</span>
-                      <span className="block truncate text-sm text-brown">{r.subtitle}</span>
+                      <span className="block truncate text-sm text-sepia">{r.subtitle}</span>
                     </span>
                     <Label className="hidden sm:inline">{typeLabel[r.type]}</Label>
                   </Link>
@@ -183,11 +183,11 @@ export default function SearchDialog({ open, onClose }) {
         </div>
 
         {query.trim() && (
-          <div className="border-t-2 border-dashed border-ink/30 px-4 py-3 sm:px-5">
+          <div className="border-t border-dotted border-ink/30 px-4 py-3 sm:px-5">
             <button
               type="button"
               onClick={() => go(`/explore?q=${encodeURIComponent(query.trim())}`)}
-              className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] hover:text-terracotta"
+              className="flex items-center gap-2 font-caps text-xs uppercase tracking-[0.14em] hover:text-oxblood"
             >
               See all stories matching “{query.trim()}” <ArrowRight className="h-4 w-4" />
             </button>

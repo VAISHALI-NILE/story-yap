@@ -1,21 +1,21 @@
 // Small uppercase editorial label (categories, metadata, kickers).
 const tones = {
   ink: "text-ink",
-  brown: "text-brown",
-  terracotta: "text-terracotta",
+  sepia: "text-sepia",
+  oxblood: "text-oxblood",
   paper: "text-paper",
 };
 
-export function Label({ as: Tag = "span", tone = "brown", className = "", children }) {
+export function Label({ as: Tag = "span", tone = "sepia", className = "", children }) {
   return <Tag className={`label ${tones[tone] ?? tone} ${className}`}>{children}</Tag>;
 }
 
-// A stamped tag, like a rubber stamp on a scrapbook page.
+// A catalogue tag, like the small printed labels on a museum mount.
 const stampColors = {
-  mustard: "bg-mustard",
-  sage: "bg-sage",
-  terracotta: "bg-terracotta text-paper",
-  dusk: "bg-dusk",
+  gold: "bg-gold",
+  verdigris: "bg-verdigris",
+  oxblood: "bg-oxblood text-paper",
+  lapis: "bg-lapis-pale",
   paper: "bg-paper-light",
   ink: "bg-ink text-paper",
 };
@@ -23,17 +23,17 @@ const stampColors = {
 export function Stamp({ color = "paper", className = "", children }) {
   return (
     <span
-      className={`label inline-flex items-center gap-1.5 border-[1.5px] border-ink px-2.5 py-1 rounded-[10px_4px_12px_5px/5px_12px_4px_10px] ${stampColors[color] ?? color} ${className}`}
+      className={`label inline-flex items-center gap-1.5 border-[1.5px] border-ink px-2.5 py-1 ${stampColors[color] ?? color} ${className}`}
     >
       {children}
     </span>
   );
 }
 
-// Handwritten note, optionally with a tilt.
-export function Note({ className = "", tilt = -3, children, as: Tag = "span" }) {
+// Marginal gloss: an italic note in the margin, as a scribe would add.
+export function Note({ className = "", children, as: Tag = "span" }) {
   return (
-    <Tag className={`font-hand text-xl leading-tight text-terracotta inline-block ${className}`} style={{ transform: `rotate(${tilt}deg)` }}>
+    <Tag className={`font-gloss italic text-lg leading-snug text-oxblood inline-block ${className}`}>
       {children}
     </Tag>
   );

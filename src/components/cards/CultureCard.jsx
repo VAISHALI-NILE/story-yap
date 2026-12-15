@@ -2,28 +2,28 @@ import Link from "next/link";
 import Illustration from "../illustrations/Illustration";
 import { accentColors } from "../illustrations/Illustration";
 
-// Category card for "Pick your curiosity": a cut-out drawing on a coloured
-// tab, taped to the page.
-export default function CultureCard({ title, blurb, href, illustration, accent = "mustard", count, index = 0 }) {
-  const tilt = [-1.6, 1.2, -0.8, 1.8, -1.2, 0.9][index % 6];
+// Category card for "Pick your curiosity": a gallery room's door, with the
+// room's emblem in an arched niche and photo-corner mounts.
+export default function CultureCard({ title, blurb, href, illustration, accent = "gold", count }) {
   return (
     <Link
       href={href}
-      className={`group tape ${index % 2 ? "tape-sage" : ""} relative block bg-paper-light sketch-soft p-3 pt-5 sm:p-4 shadow-ink-sm transition-all duration-300 hover:-translate-y-1.5 hover:rotate-0 hover:shadow-ink focus-visible:rotate-0`}
-      style={{ transform: `rotate(${tilt}deg)` }}
+      className={`group mount relative block bg-paper-light frame p-3 pt-5 sm:p-4 shadow-mount-sm transition-all duration-300 hover:shadow-mount `}
     >
-      <div className="relative mx-auto aspect-square w-full max-w-[13rem] overflow-hidden rounded-full border-2 border-ink" style={{ backgroundColor: accentColors[accent] }}>
-        <div className="absolute inset-0 dots opacity-60" aria-hidden="true" />
+      <div className="niche relative mx-auto aspect-[4/4.6] w-full max-w-[12rem] overflow-hidden" style={{ backgroundColor: accentColors[accent] }}>
+        <div className="absolute inset-0 hatch opacity-25" aria-hidden="true" />
         <Illustration
           name={illustration}
-          accent={accent === "mustard" ? "terracotta" : "mustard"}
-          className="relative h-full w-full p-3 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
+          accent={accent === "gold" ? "oxblood" : "gold"}
+          className="relative h-full w-full p-3 pt-5 transition-transform duration-500 group-hover:scale-105"
+          plate
+          sizes="200px"
         />
       </div>
       <div className="mt-4 text-center">
-        <h3 className="font-display text-lg font-semibold leading-tight sm:text-2xl group-hover:text-terracotta">{title}</h3>
-        <p className="mt-1 hidden text-brown sm:block">{blurb}</p>
-        <p className="mt-2 font-hand text-lg text-terracotta sm:mt-3 sm:text-xl">
+        <h3 className="font-display text-lg font-semibold leading-tight sm:text-2xl group-hover:text-oxblood">{title}</h3>
+        <p className="mt-1 hidden text-sepia sm:block">{blurb}</p>
+        <p className="mt-2 label text-oxblood sm:mt-3">
           {count} {count === 1 ? "story" : "stories"} →
         </p>
       </div>

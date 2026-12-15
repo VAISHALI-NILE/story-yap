@@ -67,6 +67,7 @@ function Dawn() {
             );
           })}
         </motion.g>
+        <motion.circle cx="400" cy="250" r="150" fill="#F3E6C4" animate={{ opacity: [0.15, 0.45, 0.15], r: [140, 175, 140] }} transition={loop(4)} />
         <motion.circle cx="400" cy="250" r="78" fill="#E9B95A" stroke={GOLD} strokeWidth="3" animate={{ r: [78, 82, 78] }} transition={loop(5)} />
         <circle cx="400" cy="250" r="62" fill="none" stroke={PAPER} strokeOpacity="0.6" />
       </motion.g>
@@ -120,8 +121,8 @@ function Storm() {
       {[0, 1, 2].map((i) => (
         <motion.ellipse key={i} cx={150 + i * 260} cy={60 + (i % 2) * 20} rx="170" ry="48" fill="#3A3F4C" fillOpacity="0.85" animate={{ x: [0, 40, 0] }} transition={loop(14 + i * 3)} />
       ))}
-      <motion.path d="M520 40 L480 140 L515 140 L470 250" stroke={GOLD} strokeWidth="4" fill="none" strokeLinejoin="bevel" animate={{ opacity: [0, 0, 1, 0, 1, 0, 0] }} transition={{ duration: 5, repeat: Infinity, times: [0, 0.6, 0.62, 0.66, 0.68, 0.74, 1] }} />
-      <motion.rect width="800" height="350" fill={PAPER} animate={{ opacity: [0, 0, 0.18, 0, 0.12, 0, 0] }} transition={{ duration: 5, repeat: Infinity, times: [0, 0.6, 0.62, 0.66, 0.68, 0.74, 1] }} />
+      <motion.path d="M520 40 L480 140 L515 140 L470 250" stroke={GOLD} strokeWidth="4" fill="none" strokeLinejoin="bevel" animate={{ opacity: [0, 0, 1, 0, 1, 0, 0] }} transition={{ duration: 4, repeat: Infinity, times: [0, 0.6, 0.62, 0.66, 0.68, 0.74, 1] }} />
+      <motion.rect width="800" height="350" fill={PAPER} animate={{ opacity: [0, 0, 0.45, 0.05, 0.3, 0, 0] }} transition={{ duration: 4, repeat: Infinity, times: [0, 0.6, 0.62, 0.66, 0.68, 0.74, 1] }} />
       {Array.from({ length: 40 }).map((_, i) => (
         <motion.line key={i} x1={r(seeded(i) * 820)} y1="-20" x2={r(seeded(i) * 820 - 14)} y2="10" stroke="#C6D0E2" strokeOpacity="0.45" strokeWidth="1.2" animate={{ y: [0, 380] }} transition={{ duration: 1.1 + seeded(i, 3), repeat: Infinity, ease: "linear", delay: seeded(i, 7) * 1.5 }} />
       ))}
@@ -221,8 +222,8 @@ function Fire() {
           transition={loop(1.6 + (i % 3) * 0.4)}
         />
       ))}
-      {Array.from({ length: 30 }).map((_, i) => (
-        <motion.circle key={i} cx={r(seeded(i) * 800)} cy="320" r={r(1.5 + seeded(i, 2) * 2.5)} fill={GOLD} animate={{ y: [0, -300], x: [0, (seeded(i, 3) - 0.5) * 80], opacity: [0, 1, 0] }} transition={{ duration: 3 + seeded(i, 4) * 3, repeat: Infinity, delay: seeded(i, 5) * 4, ease: "easeOut" }} />
+      {Array.from({ length: 55 }).map((_, i) => (
+        <motion.circle key={i} cx={r(seeded(i) * 800)} cy="320" r={r(1.5 + seeded(i, 2) * 3.5)} fill={GOLD} animate={{ y: [0, -300], x: [0, (seeded(i, 3) - 0.5) * 80], opacity: [0, 1, 0] }} transition={{ duration: 3 + seeded(i, 4) * 3, repeat: Infinity, delay: seeded(i, 5) * 4, ease: "easeOut" }} />
       ))}
     </g>
   );
@@ -233,6 +234,16 @@ function Night() {
     <g>
       {Array.from({ length: 60 }).map((_, i) => (
         <motion.circle key={i} cx={r(seeded(i) * 800)} cy={r(seeded(i, 2) * 230)} r={r(0.8 + seeded(i, 3) * 1.6)} fill="#F3E6C4" animate={{ opacity: [0.2, 1, 0.2] }} transition={loop(2 + seeded(i, 4) * 4, { delay: seeded(i, 5) * 3 })} />
+      ))}
+      {[0, 1].map((i) => (
+        <motion.line
+          key={`shoot${i}`}
+          x1="0" y1="0" x2="70" y2="22"
+          stroke="#F3E6C4" strokeWidth="2" strokeLinecap="round"
+          initial={{ x: 120 + i * 300, y: 20 + i * 40, opacity: 0 }}
+          animate={{ x: [120 + i * 300, 420 + i * 300], y: [20 + i * 40, 110 + i * 40], opacity: [0, 1, 0] }}
+          transition={{ duration: 1.1, repeat: Infinity, repeatDelay: 3.5 + i * 2.2, delay: 1.5 + i * 2 }}
+        />
       ))}
       <motion.g initial={{ y: 60, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 2.4 }}>
         <circle cx="620" cy="90" r="46" fill="#F3E6C4" />

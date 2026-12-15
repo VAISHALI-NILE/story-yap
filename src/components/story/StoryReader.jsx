@@ -15,18 +15,40 @@ import { Medallion } from "./scenes/Protagonist";
 const pad = (n) => String(n).padStart(2, "0");
 
 function ChapterHeading({ chapter, index, total, titleId }) {
+  const words = chapter.title.split(" ");
   return (
-    <header className="mx-auto mb-10 max-w-3xl text-center">
-      <p className="flex items-center justify-center gap-3">
-        <span className="h-px w-10 bg-ink/40" aria-hidden="true" />
+    <motion.header
+      className="mx-auto mb-10 max-w-3xl text-center"
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.6 }}
+      variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.08 } } }}
+    >
+      <motion.p className="flex items-center justify-center gap-3" variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}>
+        <motion.span className="h-px w-10 origin-right bg-gold" variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.8 } } }} aria-hidden="true" />
         <Label tone="oxblood">
           Chapter {pad(index + 1)} <span className="text-sepia">/ {pad(total)}</span>
         </Label>
-        <span className="h-px w-10 bg-ink/40" aria-hidden="true" />
-      </p>
-      <h2 id={titleId} className="mt-3 font-display text-[clamp(2rem,5.5vw,3.6rem)] font-semibold leading-[1.02]">{chapter.title}</h2>
-      {chapter.kicker && <Note className="mt-3 text-2xl">{chapter.kicker}</Note>}
-    </header>
+        <motion.span className="h-px w-10 origin-left bg-gold" variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.8 } } }} aria-hidden="true" />
+      </motion.p>
+      <h2 id={titleId} className="mt-3 font-display text-[clamp(2rem,5.5vw,3.6rem)] font-semibold leading-[1.02]">
+        {words.map((w, i) => (
+          <motion.span
+            key={i}
+            className="inline-block whitespace-pre"
+            variants={{ hidden: { opacity: 0, y: 28, filter: "blur(8px)" }, shown: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: [0.2, 0.7, 0.2, 1] } } }}
+          >
+            {w}
+            {i < words.length - 1 ? " " : ""}
+          </motion.span>
+        ))}
+      </h2>
+      {chapter.kicker && (
+        <motion.div variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.8, delay: 0.3 } } }}>
+          <Note className="mt-3 text-2xl">{chapter.kicker}</Note>
+        </motion.div>
+      )}
+    </motion.header>
   );
 }
 
@@ -48,6 +70,17 @@ export default function StoryReader({ story, context, intro, ending }) {
   const saved = isSaved(lib, story.id);
   const script = getSceneScript(story.slug);
   const reading = useInView(articleRef, { margin: "-35% 0px -35% 0px" });
+  // While a chapter's stage fills the screen, the companion steps into it.
+  const [onStageSet, setOnStageSet] = useState(() => new Set());
+  const onStage = useCallback((i, inView) => {
+    setOnStageSet((prev) => {
+      if (prev.has(i) === inView) return prev;
+      const next = new Set(prev);
+      if (inView) next.add(i);
+      else next.delete(i);
+      return next;
+    });
+  }, []);
 
   // Remember the visit, and honour ?chapter=N deep links.
   useEffect(() => {
@@ -246,7 +279,7 @@ export default function StoryReader({ story, context, intro, ending }) {
 
       {intro}
 
-      <StoryCompanion script={script} current={current} percent={percent} visible={reading} />
+      <StoryCompanion script={script} current={current} percent={percent} visible={reading && onStageSet.size === 0} />
 
       <article ref={articleRef} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-label={story.title} className="px-4 sm:px-6">
         {chaptersToShow.map(([chapter, i]) => (
@@ -260,7 +293,7 @@ export default function StoryReader({ story, context, intro, ending }) {
             aria-labelledby={`chapter-${i + 1}-title`}
             className="scroll-mt-24 pt-16 outline-none sm:pt-20"
           >
-            <ChapterTableau script={script} beat={script?.chapters[i]} index={i} />
+            <ChapterTableau script={script} beat={script?.chapters[i]} index={i} onStage={onStage} />
             <ChapterHeading chapter={chapter} index={i} total={total} titleId={`chapter-${i + 1}-title`} />
             <BlockRenderer blocks={chapter.blocks} context={context} />
             {mode === "scroll" && i < total - 1 && (

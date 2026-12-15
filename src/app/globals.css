@@ -176,6 +176,19 @@
     background-image: repeating-linear-gradient(transparent 0 31px, rgb(120 109 96 / 0.22) 31px 32px);
   }
 
+  /* Gold leaf catching the light */
+  .gold-leaf {
+    color: var(--color-oxblood);
+    background: linear-gradient(110deg, var(--color-oxblood) 0 38%, #e9cd8e 47%, #fff6dc 50%, #e9cd8e 53%, var(--color-oxblood) 62% 100%);
+    background-size: 280% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: 0.08em;
+    animation: leaf-shine 5.5s ease-in-out 1.6s infinite;
+  }
+
   /* Rubric underline */
   .rubric-underline {
     text-decoration: underline;
@@ -214,4 +227,9 @@
 @keyframes ribbon {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@keyframes leaf-shine {
+  0% { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
 }
